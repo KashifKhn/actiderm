@@ -1,4 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required to download the on-device model (missing here previously;
+         only debug/profile manifests declared it, so release builds failed). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- background_downloader runs a foreground service for the ~2.5 GB model. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <application
         android:label="actiderm"
         android:name="${applicationName}"
@@ -31,6 +38,18 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- OpenCL libraries required by flutter_gemma's GPU (MediaPipe)
+             backend. Declared optional so CPU-only devices still install. -->
+        <uses-native-library
+            android:name="libOpenCL.so"
+            android:required="false" />
+        <uses-native-library
+            android:name="libOpenCL-car.so"
+            android:required="false" />
+        <uses-native-library
+            android:name="libOpenCL-pixel.so"
+            android:required="false" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
