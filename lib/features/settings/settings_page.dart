@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../core/constants/app_constants.dart';
 import '../../services/ai_model/ai_model_service.dart';
 import '../../services/ai_model/model_state.dart';
 import '../../services/biometric_service.dart';
@@ -354,11 +353,7 @@ class _ModelStatusTileState extends ConsumerState<_ModelStatusTile> {
   Future<void> _download() async {
     await ref
         .read(aiModelServiceProvider.notifier)
-        .downloadModel(
-          url:
-              'https://huggingface.co/${AppConstants.hfModelId}/resolve/main/${AppConstants.modelFilename}',
-          onProgress: (_) {},
-        );
+        .downloadModel(onProgress: (_) {});
   }
 
   @override
@@ -447,7 +442,7 @@ class _ModelStatusTileState extends ConsumerState<_ModelStatusTile> {
       leading: const Icon(Icons.memory_outlined),
       title: const Text('On-Device AI'),
       subtitle: Text(switch (modelState) {
-        Idle() => 'Tap Download to install the AI model (~2.5 GB)',
+        Idle() => 'Tap Download to install the AI model (~3.3 GB)',
         Failed(:final message) => message,
         Ready() => 'On-device AI model is loaded',
         Loading() => 'Preparing the AI model',

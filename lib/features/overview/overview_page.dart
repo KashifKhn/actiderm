@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../data/models/body_part.dart';
 import '../../services/ai_model/ai_model_service.dart';
@@ -120,7 +121,7 @@ class _AppHeader extends StatelessWidget {
     Idle() => 'Track your skin health',
     Downloading(:final progress) =>
       progress < 0.01
-          ? 'Starting download (~2.5 GB)…'
+          ? 'Starting download (~3.3 GB)…'
           : 'Downloading AI model… ${(progress * 100).toStringAsFixed(0)}%',
     Loading() => 'Loading AI model…',
     Generating() => 'Analyzing image…',
@@ -167,18 +168,10 @@ class _AppHeader extends StatelessWidget {
 
     return Row(
       children: [
-        Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Icon(
-            Icons.health_and_safety_outlined,
-            color: colorScheme.onPrimaryContainer,
-            size: 28,
-          ),
+        SvgPicture.asset(
+          'assets/ActiDerm_Contour_Logo.svg',
+          width: 40,
+          height: 40,
         ),
         const SizedBox(width: 12),
         Expanded(

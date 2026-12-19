@@ -1,156 +1,166 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter_gemma/flutter_gemma.dart';
+import 'package:dio/dio.dart';
+import 'package:llama_cpp_dart/llama_cpp_dart.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/constants/app_constants.dart';
-import '../../data/models/skin_analysis.dart';
+import '../file_manager_service.dart';
 import 'model_state.dart';
 
 part 'ai_model_service.g.dart';
 
 @Riverpod(keepAlive: true)
 class AiModelService extends _$AiModelService {
-  InferenceModel? _model;
+  LlamaEngine? _engine;
   Timer? _unloadTimer;
 
   static const int _autoUnloadSeconds = AppConstants.modelAutoUnloadSeconds;
-  static const String _skinPrompt = AppConstants.skinExtractPrompt;
-  static const String _sunscreenPrompt = AppConstants.sunscreenExtractPrompt;
 
   @override
   ModelState build() => const Idle();
 
+  FileManagerService get _fileManager => ref.read(fileManagerServiceProvider);
+
+  /// Downloads the quantized text model and the vision projector (mmproj).
   Future<void> downloadModel({
-    required String url,
     required void Function(double progress) onProgress,
   }) async {
     state = const Downloading(0.0);
     try {
-      await FlutterGemma.installModel(
-        modelType: ModelType.gemmaIt,
-      ).fromNetwork(url).withProgress((int progress) {
-        final fraction = progress / 100.0;
-        state = Downloading(fraction);
-        onProgress(fraction);
-      }).install();
+      final dio = Dio();
+      final headers = AppConstants.hfToken.isEmpty
+          ? null
+          : {'Authorization': 'Bearer ${AppConstants.hfToken}'};
+
+      final modelPath = _fileManager.modelFile(AppConstants.modelFilename).path;
+      final mmprojPath = _fileManager
+          .modelFile(AppConstants.mmprojFilename)
+          .path;
+
+      await dio.download(
+        AppConstants.modelDownloadUrl,
+        modelPath,
+        options: headers == null ? null : Options(headers: headers),
+        deleteOnError: true,
+        onReceiveProgress: (received, total) {
+          if (total <= 0) return;
+          final progress = (received / total) * 0.9;
+          state = Downloading(progress);
+          onProgress(progress);
+        },
+      );
+
+      await dio.download(
+        AppConstants.mmprojDownloadUrl,
+        mmprojPath,
+        options: headers == null ? null : Options(headers: headers),
+        deleteOnError: true,
+        onReceiveProgress: (received, total) {
+          if (total <= 0) return;
+          final progress = 0.9 + (received / total) * 0.1;
+          state = Downloading(progress.clamp(0.0, 1.0));
+          onProgress(progress.clamp(0.0, 1.0));
+        },
+      );
+
       state = const Idle();
     } catch (e) {
       state = Failed(_sanitize(e));
     }
   }
 
+  /// Loads the GGUF model + mmproj into memory via llama.cpp.
   Future<void> loadModel() async {
     if (state is Ready || state is Loading) return;
     state = const Loading();
     try {
-      _model = await FlutterGemma.getActiveModel(
-        maxTokens: AppConstants.maxTokens,
-        preferredBackend: PreferredBackend.gpu,
+      final modelFile = _fileManager.modelFile(AppConstants.modelFilename);
+      final mmprojFile = _fileManager.modelFile(AppConstants.mmprojFilename);
+      if (!modelFile.existsSync() || !mmprojFile.existsSync()) {
+        throw StateError('The AI model is not installed.');
+      }
+
+      _engine = await LlamaEngine.spawn(
+        modelParams: ModelParams(path: modelFile.path, gpuLayers: 0),
+        contextParams: const ContextParams(nCtx: 4096),
+        multimodalParams: MultimodalParams(
+          mmprojPath: mmprojFile.path,
+          useGpu: false,
+        ),
       );
       state = const Ready();
     } catch (e) {
+      _engine = null;
       state = Failed(_sanitize(e));
     }
   }
 
-  Future<SkinAnalysis?> analyzeSkinImageStructured(Uint8List imageBytes) async {
-    final model = _model;
-    if (model == null || state is! Ready) return null;
-
-    _cancelUnloadTimer();
-    state = const Generating();
-
-    try {
-      final session = await model.createSession(
-        temperature: 0.1,
-        topK: 1,
-        randomSeed: 42,
-        enableVisionModality: true,
-      );
-      try {
-        await session.addQueryChunk(
-          Message.withImage(
-            text: _skinPrompt,
-            imageBytes: imageBytes,
-            isUser: true,
-          ),
-        );
-        final response = await session.getResponse();
-        state = const Ready();
-        _scheduleUnload();
-        return _parseAnalysis(response);
-      } finally {
-        await session.close();
-      }
-    } catch (e) {
-      state = Failed(_sanitize(e));
-      return null;
-    }
-  }
-
+  /// Streams the model's description of a skin image ("skin extract").
   Stream<String> analyzeStreamingTokens(Uint8List imageBytes) async* {
-    yield* _streamWithPrompt(imageBytes, _skinPrompt);
+    yield* _streamWithPrompt(imageBytes, AppConstants.skinExtractPrompt);
   }
 
+  /// Streams the model's extraction of a sunscreen label ("sunscreen extract").
   Stream<String> analyzeStreamingTokensForSunscreen(
     Uint8List imageBytes,
   ) async* {
-    yield* _streamWithPrompt(imageBytes, _sunscreenPrompt);
+    yield* _streamWithPrompt(imageBytes, AppConstants.sunscreenExtractPrompt);
   }
 
   Stream<String> _streamWithPrompt(Uint8List imageBytes, String prompt) async* {
-    final model = _model;
-    if (model == null) return;
+    final engine = _engine;
+    if (engine == null) return;
 
     _cancelUnloadTimer();
     state = const Generating();
 
+    EngineChat? chat;
     try {
-      final session = await model.createSession(
-        temperature: 0.1,
-        topK: 1,
-        randomSeed: 42,
-        enableVisionModality: true,
+      chat = await engine.createChat();
+      chat.addUser(
+        prompt,
+        media: [LlamaMedia.imageBytes(imageBytes)],
       );
-      try {
-        await session.addQueryChunk(
-          Message.withImage(text: prompt, imageBytes: imageBytes, isUser: true),
-        );
-        final response = await session.getResponse();
-        const chunkSize = 6;
-        for (int i = 0; i < response.length; i += chunkSize) {
-          final end = (i + chunkSize).clamp(0, response.length);
-          yield response.substring(i, end);
-          await Future<void>.delayed(const Duration(milliseconds: 18));
+
+      await for (final event in chat.generate(
+        sampler: const SamplerParams(
+          temperature: AppConstants.modelTemperature,
+          topP: AppConstants.modelTopP,
+          topK: AppConstants.modelTopK,
+        ),
+        maxTokens: AppConstants.maxTokens,
+        templateOverride: KnownChatTemplates.gemma,
+      )) {
+        if (event is TokenEvent) {
+          if (event.text.isNotEmpty) yield event.text;
+        } else if (event is DoneEvent) {
+          break;
         }
-        state = const Ready();
-        _scheduleUnload();
-      } finally {
-        await session.close();
       }
+
+      state = const Ready();
+      _scheduleUnload();
     } catch (e) {
       state = Failed(_sanitize(e));
+    } finally {
+      await chat?.dispose();
     }
   }
 
   Future<bool> isModelInstalled() async {
-    try {
-      final model = await FlutterGemma.getActiveModel(maxTokens: 256);
-      await model.close();
-      return true;
-    } catch (_) {
-      return false;
-    }
+    return _fileManager.modelFile(AppConstants.modelFilename).existsSync() &&
+        _fileManager.modelFile(AppConstants.mmprojFilename).existsSync();
   }
 
+  bool get isReady => state is Ready;
+
   void _scheduleUnload() {
-    _unloadTimer = Timer(
-      const Duration(seconds: _autoUnloadSeconds),
-      () async => _unload(),
-    );
+    _unloadTimer?.cancel();
+    _unloadTimer = Timer(const Duration(seconds: _autoUnloadSeconds), () async {
+      await _unload();
+    });
   }
 
   void _cancelUnloadTimer() {
@@ -159,26 +169,10 @@ class AiModelService extends _$AiModelService {
   }
 
   Future<void> _unload() async {
-    await _model?.close();
-    _model = null;
+    await _engine?.dispose();
+    _engine = null;
     state = const Idle();
   }
-
-  SkinAnalysis? _parseAnalysis(String raw) {
-    final cleaned = raw
-        .replaceAll(RegExp(r'```json\s*'), '')
-        .replaceAll(RegExp(r'```\s*'), '')
-        .trim();
-    try {
-      final Map<String, dynamic> json =
-          jsonDecode(cleaned) as Map<String, dynamic>;
-      return SkinAnalysis.fromJson(json);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  bool get isReady => state is Ready;
 
   String _sanitize(Object e) => e
       .toString()

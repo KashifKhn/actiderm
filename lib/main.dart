@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gemma/flutter_gemma.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
@@ -10,8 +9,6 @@ import 'services/file_manager_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  await FlutterGemma.initialize();
 
   tz_data.initializeTimeZones();
 

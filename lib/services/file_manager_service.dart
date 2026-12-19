@@ -10,14 +10,22 @@ part 'file_manager_service.g.dart';
 
 class FileManagerService {
   late final Directory _baseDir;
+  late final Directory _modelsDir;
 
   Future<void> initialize() async {
     final docs = await getApplicationDocumentsDirectory();
     _baseDir = Directory(p.join(docs.path, 'ActiDermData', 'Images'));
+    _modelsDir = Directory(p.join(docs.path, 'ActiDermData', 'Models'));
     if (!_baseDir.existsSync()) {
       await _baseDir.create(recursive: true);
     }
+    if (!_modelsDir.existsSync()) {
+      await _modelsDir.create(recursive: true);
+    }
   }
+
+  /// Absolute path for an on-device model artifact (GGUF / mmproj).
+  File modelFile(String filename) => File(p.join(_modelsDir.path, filename));
 
   Future<String> savePhoto({
     required String spotId,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/constants/app_constants.dart';
 import '../../../services/ai_model/ai_model_service.dart';
 import '../../../services/ai_model/model_state.dart';
 import '../../../services/onboarding_service.dart';
@@ -22,11 +21,7 @@ class _ModelDownloadScreenState extends ConsumerState<ModelDownloadScreen> {
     setState(() => _downloading = true);
     await ref
         .read(aiModelServiceProvider.notifier)
-        .downloadModel(
-          url:
-              'https://huggingface.co/${AppConstants.hfModelId}/resolve/main/${AppConstants.modelFilename}',
-          onProgress: (_) {},
-        );
+        .downloadModel(onProgress: (_) {});
     setState(() => _downloading = false);
   }
 
@@ -70,7 +65,7 @@ class _ModelDownloadScreenState extends ConsumerState<ModelDownloadScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'The on-device AI model (~2.5 GB) analyses your skin photos privately — no data ever leaves your device.',
+            'The on-device AI model (~3.3 GB) analyses your skin photos privately — no data ever leaves your device.',
             textAlign: TextAlign.center,
             style: textTheme.bodyLarge?.copyWith(
               color: colorScheme.onSurfaceVariant,

@@ -25,7 +25,8 @@ dependencies:
   freezed_annotation: ^3.0.0
   json_annotation: ^4.9.0
 
-  flutter_gemma: ^0.12.4
+  llama_cpp_dart: 0.9.0-dev.13
+  archive: ^4.7.1
 
   image_picker: ^1.1.2
   local_auth: ^2.3.0
