@@ -62,3 +62,5 @@ flutter:
 
   assets:
     - assets/svgs/
+    - assets/ActiDerm_Contour_Logo.svg
+    - assets/ActiDerm_Contour_Logo.png

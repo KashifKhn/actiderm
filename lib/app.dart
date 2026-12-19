@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:local_auth/local_auth.dart';
 
 import 'core/router/app_router.dart';
@@ -189,11 +190,11 @@ class _LockScreenViewState extends ConsumerState<LockScreenView>
                         ],
                       ),
                     ),
-                    child: Icon(
-                      Icons.health_and_safety_outlined,
-                      size: 60,
-                      color: colorScheme.primary,
-                    ),
+                  child: SvgPicture.asset(
+                    'assets/ActiDerm_Contour_Logo.svg',
+                    width: 72,
+                    height: 72,
+                  ),
                   ),
                 ),
                 const SizedBox(height: 24),

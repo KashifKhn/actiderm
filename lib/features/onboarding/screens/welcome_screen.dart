@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../services/onboarding_service.dart';
 import '../../../shared/widgets/app_button.dart';
@@ -18,18 +19,10 @@ class WelcomeScreen extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Spacer(flex: 2),
-          Container(
+          SvgPicture.asset(
+            'assets/ActiDerm_Contour_Logo.svg',
             width: 96,
             height: 96,
-            decoration: BoxDecoration(
-              color: const Color(0xFF1B6B7B).withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(28),
-            ),
-            child: const Icon(
-              Icons.health_and_safety,
-              size: 52,
-              color: Color(0xFF1B6B7B),
-            ),
           ),
           const SizedBox(height: 32),
           Text(
