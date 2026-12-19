@@ -1,6 +1,9 @@
 # ActiDerm
 
-A cross-platform Flutter port of [Sunny](https://github.com/mrdbourke/sunny) — an on-device AI skin-tracking app originally built for iOS. ActiDerm brings the same workflow to both **iOS and Android** using Flutter, Riverpod, and the `flutter_gemma` plugin to run MedGemma entirely on-device.
+A cross-platform Flutter port of [Sunny](https://github.com/mrdbourke/sunny) — an on-device AI skin-tracking app originally built for iOS. ActiDerm brings the same workflow to both **iOS and Android** using Flutter, Riverpod, and **llama.cpp (GGUF)** to run the fine-tuned MedGemma model entirely on-device.
+
+- App repo: [github.com/kashifkhn/actiderm](https://github.com/kashifkhn/actiderm)
+- Model: [huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf](https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf)
 
 ---
 
@@ -8,7 +11,7 @@ A cross-platform Flutter port of [Sunny](https://github.com/mrdbourke/sunny) —
 
 This project is a Flutter port of **Sunny**, created by [Daniel Bourke (@mrdbourke)](https://github.com/mrdbourke) as an entry in the [MedGemma Impact Challenge](https://www.kaggle.com/competitions/med-gemma-impact-challenge) on Kaggle.
 
-All credit for the original concept, design, fine-tuned model, and research goes to Daniel. Please check out his work:
+All credit for the original concept, design, fine-tuned model, dataset, and research goes to Daniel. Please check out his work:
 
 | Resource | Link |
 |---|---|
@@ -18,6 +21,10 @@ All credit for the original concept, design, fine-tuned model, and research goes
 | Sunny-MedGemma fine-tuned model (PyTorch) | [HuggingFace](https://huggingface.co/mrdbourke/sunny-medgemma-1.5-4b-finetune) |
 | Sunny-MedGemma fine-tuned model (MLX 4-bit) | [HuggingFace](https://huggingface.co/mrdbourke/sunny-medgemma-1.5-4b-finetune-mlx-4bit) |
 | Training dataset | [HuggingFace](https://huggingface.co/datasets/mrdbourke/sunny-skin-and-sunscreen-extract-1k) |
+| Base model | [google/medgemma-1.5-4b-it](https://huggingface.co/google/medgemma-1.5-4b-it) |
+
+**ActiDerm model (GGUF conversion of the above fine-tune):**
+[huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf](https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf)
 
 ---
 
@@ -25,7 +32,9 @@ All credit for the original concept, design, fine-tuned model, and research goes
 
 ActiDerm inherits Sunny's core mission: **turn personal skin tracking from a vague intention into an actionable habit.**
 
-Rather than a diagnostic tool, it is a structured self-examination companion. Users photograph skin spots over time, compare changes, and get on-device AI descriptions powered by a fine-tuned MedGemma model — all without any data ever leaving the device.
+Rather than a diagnostic tool, it is a structured self-examination companion. Users photograph skin spots over time, compare changes, and get on-device AI descriptions powered by the fine-tuned MedGemma model — all without any data ever leaving the device.
+
+> ActiDerm is **not** a medical device and does not diagnose. AI output is descriptive/scribing only and must not replace professional medical advice.
 
 Key goals:
 - Encourage regular (e.g. yearly) self-skin examinations
@@ -44,7 +53,7 @@ Key goals:
 | State management | — | Riverpod |
 | Database | CoreData | Drift (SQLite) |
 | Navigation | — | GoRouter |
-| AI runtime | MLX (on-device) | flutter_gemma (on-device) |
+| AI runtime | MLX + Swift Transformers (on-device) | llama.cpp via `llama_cpp_dart` (GGUF + mmproj, on-device) |
 | UI design | iOS-native | Material 3, Outfit font, teal palette |
 
 ---
@@ -55,7 +64,7 @@ Key goals:
 - **Scan flow** — capture or import photos, attach notes, and run on-device AI analysis
 - **Saved scans** — browse all spots with photo history and AI records
 - **PDF reports** — generate and share a formatted health report
-- **On-device AI** — download and run the MedGemma model locally; no internet required for analysis
+- **On-device AI** — download and run the MedGemma GGUF model + vision projector locally; no internet required for analysis
 - **Biometric lock** — protect records with Face ID, Touch ID, or device PIN
 - **Reminders** — scheduled local notifications for periodic skin checks
 - **Onboarding** — guided setup including skin type, sun exposure, camera permissions, and AI model download
@@ -66,11 +75,11 @@ Key goals:
 
 | Layer | Technology |
 |---|---|
-| Framework | Flutter 3 |
+| Framework | Flutter 3 (tested on 3.50) |
 | State | `flutter_riverpod` + `riverpod_annotation` (code-gen) |
 | Navigation | `go_router` |
 | Database | `drift` (Drift/SQLite) |
-| AI | `flutter_gemma` (on-device MedGemma) |
+| AI | `llama_cpp_dart` — llama.cpp with `mtmd` (GGUF text model + mmproj vision) |
 | Models | `freezed` + `json_serializable` |
 | Fonts | Google Fonts — Outfit |
 | PDF | `pdf` + `printing` |
@@ -79,13 +88,42 @@ Key goals:
 
 ---
 
+## On-Device Model
+
+ActiDerm runs a GGUF conversion of Daniel Bourke's fine-tuned MedGemma 1.5 4B, plus a vision projector (`mmproj`).
+
+| File | Description |
+|---|---|
+| `actiderm-medgemma-1.5-4b-q4_k_m.gguf` | Q4_K_M text decoder (~2.5 GB) |
+| `actiderm-medgemma-1.5-4b-mmproj-f16.gguf` | SigLIP vision projector, f16 (~0.85 GB) |
+
+Hosted (public) at: [huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf](https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf)
+
+**Inference contract (matches the iOS app):**
+- Prompt order matters: the image comes **before** the text (`<image>` + `<text>` → `<text>`).
+- Use the exact fine-tuned prompts: `skin extract` and `sunscreen extract` (the model returns JSON).
+- Sampling: `temperature 0.5`, `top_p 0.95`, `top_k 64`, `maxTokens 2048`.
+- The model is auto-unloaded after ~120 s of inactivity.
+
+The app downloads both files on first use (Settings → Download, or onboarding). Override the source at build/run time:
+
+```bash
+flutter run \
+  --dart-define=ACTIDERM_MODEL_REPO=zarqankhn/actiderm-medgemma-1.5-4b-gguf \
+  --dart-define=ACTIDERM_MODEL_FILE=actiderm-medgemma-1.5-4b-q4_k_m.gguf \
+  --dart-define=ACTIDERM_MMPROJ_FILE=actiderm-medgemma-1.5-4b-mmproj-f16.gguf
+```
+
+---
+
 ## Getting Started
 
 ### Prerequisites
 
-- Flutter SDK `>=3.8.1`
-- Android: `minSdk 24`, `compileSdk 36`, NDK `27.0.12077973`
-- iOS: Xcode 15+, deployment target iOS 16+
+- Flutter SDK `>=3.44` (`llama_cpp_dart` requirement); tested on Flutter 3.50
+- Android: `minSdk 24`, `compileSdk 36`, Gradle `9.5.0`, AGP `9.3.1`, Kotlin `2.4.20`
+- Android ABI: the bundled `llama-cpp-dart.aar` is **arm64-v8a** (real phones; x86_64/armeabi emulators won't have llama.cpp)
+- iOS: Xcode 15+, deployment target iOS 16+ (add the `llama.xcframework` and embed it)
 
 ### Install dependencies
 
@@ -132,14 +170,14 @@ lib/
 ├── main.dart
 ├── app.dart
 ├── core/
-│   ├── constants/
+│   ├── constants/         # AppConstants (model repo, prompts, params)
 │   ├── router/
 │   └── theme/
 ├── data/
 │   ├── database/          # Drift tables + DAOs
 │   └── models/            # Freezed data models
 ├── services/
-│   ├── ai_model/          # flutter_gemma integration
+│   ├── ai_model/          # llama.cpp (LlamaEngine + mtmd) integration
 │   ├── biometric_service.dart
 │   ├── file_manager_service.dart
 │   ├── onboarding_service.dart
@@ -177,4 +215,4 @@ Each feature owns its own screens, widgets, and providers. Services are global R
 
 This project is released under the MIT License.
 
-The original Sunny iOS app and its associated model, dataset, and research are the work of [Daniel Bourke](https://github.com/mrdbourke). Please refer to the [original repository](https://github.com/mrdbourke/sunny) for its license terms.
+The model is a conversion of **Sunny-MedGemma**, the work of [Daniel Bourke](https://github.com/mrdbourke), built on **MedGemma** and subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms). Please refer to the [original repository](https://github.com/mrdbourke/sunny) for its license terms.
