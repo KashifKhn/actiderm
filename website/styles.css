@@ -1795,11 +1795,13 @@ button {
   z-index: 1;
 }
 
-.cta h2 {
+.cta .cta-title {
   color: #fff;
+  font-family: var(--font-display);
   font-size: clamp(21px, 2.3vw, 27px);
   font-weight: 800;
   letter-spacing: -0.03em;
+  line-height: 1.12;
 }
 
 .cta p {
@@ -2147,6 +2149,38 @@ button {
 
 .check-list strong {
   color: var(--ink-2);
+}
+
+.stat-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-list li {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--slate);
+}
+
+.stat-list strong {
+  color: var(--teal-700);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.stat-list a {
+  color: var(--teal-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .tip-line {
@@ -2634,6 +2668,9 @@ button {
   }
   .learn-grid,
   .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-list {
     grid-template-columns: 1fr;
   }
   .learn-card,
