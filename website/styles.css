@@ -2077,6 +2077,19 @@ button {
   text-decoration: underline;
 }
 
+.citation-passage {
+  max-width: 820px;
+  margin: 0 auto 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal-500);
+  border-radius: 0 14px 14px 0;
+  background: var(--bg-soft);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
 .learn-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2539,7 +2552,14 @@ button {
 
 @media (max-width: 1024px) {
   .nav-links {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
   }
   .nav-toggle {
     display: inline-flex;
@@ -2606,7 +2626,14 @@ button {
     grid-column: auto;
   }
   .nav-cta .btn-ghost {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
   }
   .fc-1 {
     left: -6px;
@@ -2651,7 +2678,14 @@ button {
     margin-left: -8px;
   }
   .map-label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    border: 0;
   }
   .view-toggle button {
     padding: 5px 8px;

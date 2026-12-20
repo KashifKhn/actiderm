@@ -823,6 +823,21 @@
             </p>
           </div>
 
+          <p class="citation-passage reveal">
+            ActiDerm is an open-source, on-device AI skin tracking application for
+            iOS and Android that helps people photograph, locate, and compare skin
+            spots over time. The Flutter app combines an interactive front-and-back
+            body map, a chronological photo log, descriptive MedGemma notes, and
+            exportable PDF reports. Its Q4_K_M text decoder is 2.5 GB and its SigLIP
+            vision projector is 0.85 GB, according to the project's Hugging Face
+            model card (2026), and both files run locally through llama.cpp. Because
+            inference happens on the phone, the app works in airplane mode with zero
+            cloud uploads. Records are stored in an encrypted local Drift (SQLite)
+            database protected by Face ID, Touch ID, or a device PIN. The project is
+            MIT licensed, open source on GitHub, and was entered in the Kaggle
+            MedGemma Impact Challenge (2025).
+          </p>
+
           <div class="learn-grid">
             <article class="learn-card reveal">
               <h3>What is ActiDerm?</h3>
@@ -834,11 +849,11 @@
                 photo log, descriptive AI notes, and exportable PDF reports. The app
                 runs a fine-tuned
                 <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">Google MedGemma 1.5 4B</a>
-                model locally through llama.cpp. ActiDerm's Q4_K_M text decoder is
+                model locally through llama.cpp. Its Q4_K_M text decoder is
                 2.5 GB and its SigLIP vision projector is 0.85 GB, according to the
-                <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">ActiDerm Hugging Face model card (2026)</a>.
+                <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">project's Hugging Face model card (2026)</a>.
                 Because inference happens on the phone, your skin photos and
-                health notes never reach a cloud server. As a result, ActiDerm works
+                health notes never reach a cloud server. As a result, the app works
                 in airplane mode and keeps every record inside an encrypted local
                 SQLite database.
               </p>
@@ -974,37 +989,37 @@
               </tbody>
             </table>
             <p>
-              As a result, ActiDerm is a strong fit when privacy and offline access
+              As a result, the app is a strong fit when privacy and offline access
               matter most. On the other hand, cloud apps can run larger models on
-              server hardware, while ActiDerm produces roughly 18 tokens per second on
+              server hardware, while it produces roughly 18 tokens per second on
               iPhone and 12–16 tokens per second on Android according to project
               benchmarks. The base model was published by Google in the
               <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">MedGemma 1.5 model card (2025)</a>,
-              and ActiDerm was entered in the
+              and the project was entered in the
               <a href="https://www.kaggle.com/competitions/med-gemma-impact-challenge" target="_blank" rel="noopener">Kaggle MedGemma Impact Challenge</a>.
             </p>
             <p>
-              According to the ActiDerm technical specification (2026), the Q4_K_M
+              According to the project's technical specification (2026), the Q4_K_M
               text decoder is 2.5 GB, the vision projector is 0.85 GB, sampling uses
               2048 max tokens, and the engine unloads after 120 seconds idle.
               Meanwhile, project benchmarks report about 18 tokens per second on
               iPhone and 12–16 tokens per second on Android, according to the
-              ActiDerm inference performance notes (2026), with a memory footprint of
-              about 3.2 GB during active inference. According to Google's MedGemma 1.5
+              inference performance notes (2026), with a memory footprint of about
+              3.2 GB during active inference. According to Google's MedGemma 1.5
               model card (2025), the base model is a 4B-parameter multimodal model
               from Google Health AI Developer Foundations. The
-              <a href="https://github.com/KashifKhn/actiderm" target="_blank" rel="noopener">ActiDerm GitHub repository</a>
+              <a href="https://github.com/KashifKhn/actiderm" target="_blank" rel="noopener">GitHub repository</a>
               is MIT licensed, an OSI-approved open-source license.
             </p>
             <ul class="stat-list">
-              <li><strong>2.5 GB</strong> Q4_K_M text decoder size, according to the <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">ActiDerm Hugging Face model card (2026)</a>.</li>
-              <li><strong>0.85 GB</strong> SigLIP vision projector size, according to the <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">ActiDerm Hugging Face model card (2026)</a>.</li>
-              <li><strong>3.2 GB</strong> of RAM used during active inference, according to ActiDerm inference notes (2026).</li>
-              <li><strong>18 tokens per second</strong> on iPhone with Apple Neural Engine or Metal, according to ActiDerm benchmark notes (2026).</li>
-              <li><strong>12–16 tokens per second</strong> on ARM64 Android devices, according to ActiDerm benchmark notes (2026).</li>
-              <li><strong>2048 max tokens</strong> in the sampling window, according to the ActiDerm technical specification (2026).</li>
-              <li><strong>120 seconds</strong> of idle time before automatic model unload, according to the ActiDerm technical specification (2026).</li>
-              <li><strong>0%</strong> of photos uploaded to the cloud, because 100% of inference runs locally on-device.</li>
+              <li><strong>2.5 GB</strong> Q4_K_M text decoder size, according to the <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">project's Hugging Face model card (2026)</a>.</li>
+              <li><strong>0.85 GB</strong> SigLIP vision projector size, according to the <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">project's Hugging Face model card (2026)</a>.</li>
+              <li><strong>3.2 GB</strong> of RAM used during active inference, according to the project's inference notes (2026).</li>
+              <li><strong>18 tokens per second</strong> on iPhone with Apple Neural Engine or Metal, according to benchmark notes (2026).</li>
+              <li><strong>12–16 tokens per second</strong> on ARM64 Android devices, according to benchmark notes (2026).</li>
+              <li><strong>2048 max tokens</strong> in the sampling window, according to the technical specification (2026).</li>
+              <li><strong>120 seconds</strong> of idle time before automatic model unload, according to the technical specification (2026).</li>
+              <li><strong>0%</strong> of photos uploaded to the cloud, because 100% of inference runs locally on-device, according to the project's privacy architecture (2026).</li>
               <li><strong>4B parameters</strong> in the base MedGemma 1.5 model, according to <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">Google's MedGemma 1.5 model card (2025)</a>.</li>
             </ul>
           </div>
@@ -1027,14 +1042,13 @@
                   photo log, descriptive MedGemma notes, and exportable PDF reports.
                   The app uses a fine-tuned MedGemma 1.5 4B GGUF model that I ported
                   from Daniel Bourke's Sunny project and run locally through
-                  llama.cpp. ActiDerm's Q4_K_M text decoder is 2.5 GB and its SigLIP
-                  vision projector is 0.85 GB, according to the ActiDerm Hugging Face
-                  model card (2026). Because every prompt and image stays on the
-                  device, ActiDerm works in airplane mode with zero cloud uploads.
-                  Records are stored in an encrypted Drift (SQLite) database protected
-                  by Face ID, Touch ID, or a device PIN. The project is MIT licensed
-                  on GitHub and was entered in the Kaggle MedGemma Impact Challenge
-                  (2025).
+                  llama.cpp. Its Q4_K_M text decoder is 2.5 GB and its SigLIP vision
+                  projector is 0.85 GB, according to the Hugging Face model card
+                  (2026). Because every prompt and image stays on the device, the app
+                  works in airplane mode with zero cloud uploads. Records are stored
+                  in an encrypted Drift (SQLite) database protected by Face ID, Touch
+                  ID, or a device PIN. The project is MIT licensed on GitHub and was
+                  entered in the Kaggle MedGemma Impact Challenge (2025).
                 </p>
               </article>
               <article class="faq-item">
