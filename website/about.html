@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About ActiDerm — Open-source on-device skin tracking</title>
+    <meta
+      name="description"
+      content="Learn about ActiDerm, its creator Kashif Khan, and how this open-source Flutter app runs fine-tuned MedGemma 1.5 4B locally on iOS and Android."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Kashif Khan" />
+    <meta name="theme-color" content="#1B6B7B" />
+    <link rel="canonical" href="https://actiderm.kashifkhan.dev/about" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta property="og:title" content="About ActiDerm — Open-source on-device skin tracking" />
+    <meta
+      property="og:description"
+      content="ActiDerm is an open-source Flutter port of Sunny, built by Kashif Khan with on-device MedGemma 1.5 4B GGUF inference."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://actiderm.kashifkhan.dev/about" />
+    <meta property="og:site_name" content="ActiDerm" />
+    <meta property="og:image" content="https://actiderm.kashifkhan.dev/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="ActiDerm Updates" href="https://actiderm.kashifkhan.dev/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "About ActiDerm",
+        "url": "https://actiderm.kashifkhan.dev/about",
+        "description": "About ActiDerm, an open-source on-device AI skin tracking app created by Kashif Khan.",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Kashif Khan",
+          "jobTitle": "Creator of ActiDerm",
+          "url": "https://actiderm.kashifkhan.dev/about",
+          "sameAs": [
+            "https://github.com/KashifKhn",
+            "https://www.linkedin.com/in/kashif-khan-422707259",
+            "https://huggingface.co/zarqankhn"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="ActiDerm home">
+          <img class="brand-mark" src="assets/logo.svg" alt="ActiDerm logo" width="34" height="34" />
+          <span class="brand-name">ActiDerm</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#how-it-works">How It Works</a>
+          <a href="/#on-device-ai">On-Device AI</a>
+          <a href="/#body-map">Body Map</a>
+          <a href="/#privacy-first">Privacy First</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="btn btn-primary btn-sm" href="/#download">Download App</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="subpage">
+      <div class="wrap subpage-wrap">
+        <p class="eyebrow"><span class="dot"></span>About the project</p>
+        <h1>About ActiDerm</h1>
+        <p class="subpage-lead">
+          ActiDerm is an open-source, cross-platform Flutter skin-tracking app built
+          by Kashif Khan. It is a port of Daniel Bourke's original iOS
+          <a href="https://github.com/mrdbourke/sunny" target="_blank" rel="noopener">Sunny</a>
+          project, powered by a fine-tuned
+          <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">MedGemma 1.5 4B</a>
+          GGUF model running locally via llama.cpp.
+        </p>
+
+        <h2>Why I built ActiDerm</h2>
+        <p>
+          I built ActiDerm so people can photograph, map, and compare skin spots at
+          home without uploading private photos to a remote server. Skin images are
+          sensitive health data, and I wanted the analysis to run entirely on the
+          phone. As a result, ActiDerm works in airplane mode and stores every spot,
+          note, and report in an encrypted local Drift (SQLite) database.
+        </p>
+        <p>
+          The app pairs an interactive front-and-back body map with chronological
+          logs, descriptive AI notes, and exportable PDF reports. It also protects
+          records behind Face ID, Touch ID, or a device PIN using local_auth. However,
+          ActiDerm is not a medical diagnostic device; you should show any changing,
+          bleeding, or painful spot to a dermatologist.
+        </p>
+
+        <blockquote class="creator-quote">
+          “I built ActiDerm so people can track skin changes at home without uploading
+          private photos to a server. Everything runs on the phone, so you stay in
+          control of your own health data.”
+          <footer>— Kashif Khan, software engineer and creator of ActiDerm</footer>
+        </blockquote>
+
+        <h2>How does ActiDerm run AI on a phone?</h2>
+        <ol class="example-steps">
+          <li>You photograph a skin spot and place it on the interactive body map.</li>
+          <li>llama.cpp loads the fine-tuned MedGemma 1.5 4B GGUF weights on-device.</li>
+          <li>The on-device model generates a descriptive report for your log.</li>
+          <li>You track changes over time and export a PDF report for your dermatologist.</li>
+        </ol>
+        <p>
+          According to the project's technical specifications, the text decoder is
+          2.5 GB and the SigLIP vision projector is 0.85 GB in Q4_K_M quantization.
+          During active inference the app uses about 3.2 GB of RAM and produces
+          roughly 18 tokens per second on iPhone and 12–16 tokens per second on
+          Android. The model unloads automatically after 120 seconds of idle time.
+        </p>
+
+        <h2>Trust and transparency</h2>
+        <ul class="check-list">
+          <li><strong>Open source:</strong> MIT licensed source code on <a href="https://github.com/KashifKhn/actiderm" target="_blank" rel="noopener">GitHub</a>.</li>
+          <li><strong>Challenge entry:</strong> Built for the <a href="https://www.kaggle.com/competitions/med-gemma-impact-challenge" target="_blank" rel="noopener">Kaggle MedGemma Impact Challenge</a> (2025).</li>
+          <li><strong>Zero cloud:</strong> No accounts, no image uploads, and no external syncing.</li>
+          <li><strong>Model files:</strong> Published openly on <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">Hugging Face</a>.</li>
+        </ul>
+
+        <h2>Contact and links</h2>
+        <p>
+          You can read the <a href="/privacy">privacy policy</a>,
+          <a href="/terms">terms of use</a>, or visit the <a href="/contact">contact page</a>.
+          For code questions and bug reports, open an issue on
+          <a href="https://github.com/KashifKhn/actiderm/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+        </p>
+        <p class="last-updated">Last updated: <time datetime="2026-12-20">20 December 2026</time>.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-bottom">
+          © <time datetime="2026">2026</time> ActiDerm. All rights reserved. Open-source port of Sunny. Not a medical diagnostic device. Built by <a href="/about">Kashif Khan</a>.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>

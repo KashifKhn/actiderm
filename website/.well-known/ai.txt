@@ -1,0 +1,10 @@
+# ActiDerm
+# On-device AI skin tracking app powered by fine-tuned MedGemma 1.5 4B GGUF.
+Name: ActiDerm
+URL: https://actiderm.kashifkhan.dev/
+Summary: https://actiderm.kashifkhan.dev/ai/summary.json
+FAQ: https://actiderm.kashifkhan.dev/ai/faq.json
+Sitemap: https://actiderm.kashifkhan.dev/sitemap.xml
+License: MIT
+Author: Kashif Khan (https://actiderm.kashifkhan.dev/about)
+GitHub: https://github.com/KashifKhn/actiderm

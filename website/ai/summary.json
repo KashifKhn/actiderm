@@ -1,0 +1,28 @@
+{
+  "name": "ActiDerm",
+  "url": "https://actiderm.kashifkhan.dev/",
+  "description": "ActiDerm is an open-source, cross-platform Flutter skin-tracking app powered by a fine-tuned MedGemma 1.5 4B GGUF model running locally on iOS and Android via llama.cpp. It includes an interactive body map, chronological spot logs, PDF reports, biometric lock, and encrypted local SQLite storage.",
+  "author": {
+    "name": "Kashif Khan",
+    "url": "https://actiderm.kashifkhan.dev/about"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/KashifKhn/actiderm",
+  "model": "https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf",
+  "key_facts": {
+    "text_model_size": "2.5 GB",
+    "vision_projector_size": "0.85 GB",
+    "quantization": "Q4_K_M",
+    "iphone_speed": "~18 tokens/sec",
+    "android_speed": "~12-16 tokens/sec",
+    "memory_footprint": "~3.2 GB during active inference",
+    "privacy": "100% on-device, zero cloud uploads"
+  },
+  "pages": {
+    "home": "https://actiderm.kashifkhan.dev/",
+    "about": "https://actiderm.kashifkhan.dev/about",
+    "contact": "https://actiderm.kashifkhan.dev/contact",
+    "privacy": "https://actiderm.kashifkhan.dev/privacy",
+    "terms": "https://actiderm.kashifkhan.dev/terms"
+  }
+}

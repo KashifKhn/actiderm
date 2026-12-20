@@ -8,6 +8,19 @@
 
   const toggle = document.getElementById("navToggle");
   const panel = document.getElementById("mobilePanel");
+  const desktopLinks = document.querySelector(".nav-links");
+  if (panel && desktopLinks) {
+    desktopLinks.querySelectorAll("a").forEach((link) => {
+      panel.appendChild(link.cloneNode(true));
+    });
+    [".nav-cta .btn-ghost", ".nav-cta .btn-primary"].forEach((sel) => {
+      const source = document.querySelector(sel);
+      if (!source) return;
+      const clone = source.cloneNode(true);
+      clone.classList.add("btn-block");
+      panel.appendChild(clone);
+    });
+  }
   if (toggle && panel) {
     toggle.addEventListener("click", () => {
       const open = panel.classList.toggle("open");

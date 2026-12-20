@@ -1,0 +1,24 @@
+# ActiDerm
+
+ActiDerm is an open-source, cross-platform Flutter skin-tracking app. It uses a fine-tuned MedGemma 1.5 4B GGUF model running locally on iOS and Android via llama.cpp.
+
+## Key facts
+
+- License: MIT
+- Creator: Kashif Khan
+- Website: https://actiderm.kashifkhan.dev/
+- GitHub: https://github.com/KashifKhn/actiderm
+- Model: https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf
+- Text model size: 2.5 GB (Q4_K_M)
+- Vision projector size: 0.85 GB
+- Inference: ~18 tokens/sec on iPhone, ~12–16 tokens/sec on Android
+- Memory footprint: ~3.2 GB during active inference
+- Privacy: 100% on-device, zero cloud uploads, encrypted local SQLite (Drift) storage
+
+## Pages
+
+- [Home](https://actiderm.kashifkhan.dev/)
+- [About](https://actiderm.kashifkhan.dev/about)
+- [Contact](https://actiderm.kashifkhan.dev/contact)
+- [Privacy Policy](https://actiderm.kashifkhan.dev/privacy)
+- [Terms of Use](https://actiderm.kashifkhan.dev/terms)

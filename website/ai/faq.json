@@ -1,0 +1,30 @@
+{
+  "name": "ActiDerm FAQ",
+  "url": "https://actiderm.kashifkhan.dev/#faq",
+  "items": [
+    {
+      "question": "What is ActiDerm?",
+      "answer": "ActiDerm is an open-source, cross-platform Flutter app for tracking skin spots over time. It uses a fine-tuned MedGemma 1.5 4B GGUF model running locally on your phone via llama.cpp, so photos, notes, and reports stay on your device."
+    },
+    {
+      "question": "How does ActiDerm work offline?",
+      "answer": "You take a photo of a spot and log its location on an interactive body map. Because llama.cpp runs the 2.5 GB text decoder and 0.85 GB vision projector on-device, analysis works in airplane mode with zero cloud calls."
+    },
+    {
+      "question": "Why is on-device AI better for skin privacy?",
+      "answer": "Skin photos are sensitive health data, and cloud apps must upload them to a server for analysis. ActiDerm keeps every image, note, and PDF report inside an encrypted local SQLite (Drift) database protected by Face ID, Touch ID, or your device PIN."
+    },
+    {
+      "question": "How accurate is ActiDerm for skin assessment?",
+      "answer": "ActiDerm is not a medical diagnostic device. It generates descriptive reports such as pattern consistency and border notes. Show any changing, bleeding, or painful spot to a dermatologist."
+    },
+    {
+      "question": "What are the device requirements for ActiDerm?",
+      "answer": "ActiDerm targets iOS and Android. It uses about 3.2 GB of RAM during active inference, produces roughly 18 tokens per second on iPhone and 12 to 16 tokens per second on ARM64 Android devices, and unloads the model after 120 seconds idle."
+    },
+    {
+      "question": "Is ActiDerm free and open source?",
+      "answer": "Yes. ActiDerm is MIT licensed and the source code is public on GitHub at https://github.com/KashifKhn/actiderm."
+    }
+  ]
+}
