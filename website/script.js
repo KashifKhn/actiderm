@@ -9,7 +9,8 @@
   const toggle = document.getElementById("navToggle");
   const panel = document.getElementById("mobilePanel");
   const desktopLinks = document.querySelector(".nav-links");
-  if (panel && desktopLinks) {
+  const buildPanel = () => {
+    if (!panel || !desktopLinks || panel.childElementCount > 0) return;
     desktopLinks.querySelectorAll("a").forEach((link) => {
       panel.appendChild(link.cloneNode(true));
     });
@@ -20,17 +21,18 @@
       clone.classList.add("btn-block");
       panel.appendChild(clone);
     });
-  }
+  };
   if (toggle && panel) {
     toggle.addEventListener("click", () => {
+      buildPanel();
       const open = panel.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
     });
-    panel.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
+    panel.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
         panel.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
-      });
+      }
     });
   }
 

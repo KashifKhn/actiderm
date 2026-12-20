@@ -370,33 +370,32 @@
       <!-- ===================== FEATURES ===================== -->
       <section class="features">
         <div class="wrap">
-          <h2 class="sr-only">Key features of ActiDerm</h2>
           <div class="feature-grid">
             <article class="feature-card reveal" style="--d: 0ms">
               <div class="feature-head">
                 <div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#i-cpu" /></svg></div>
-                <h3>100% Offline AI</h3>
+                <span class="feature-title">100% Offline AI</span>
               </div>
               <p>MedGemma 1.5 4B in GGUF format runs locally through llama.cpp on your phone. Because there is no cloud service, your skin photos are never uploaded or shared.</p>
             </article>
             <article class="feature-card reveal" style="--d: 90ms">
               <div class="feature-head">
                 <div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg></div>
-                <h3>Interactive Body Map</h3>
+                <span class="feature-title">Interactive Body Map</span>
               </div>
               <p>Tap regions on the front or back body map to log a spot. You can then compare size, border, and pattern changes over weeks or months in one visual timeline.</p>
             </article>
             <article class="feature-card reveal" style="--d: 180ms">
               <div class="feature-head">
                 <div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#i-file" /></svg></div>
-                <h3>PDF Medical Reports</h3>
+                <span class="feature-title">PDF Medical Reports</span>
               </div>
               <p>Generate a formatted PDF summary with spot photos, measurements, AI descriptions, and notes. You can share the report with your dermatologist at your next appointment.</p>
             </article>
             <article class="feature-card reveal" style="--d: 270ms">
               <div class="feature-head">
                 <div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></div>
-                <h3>Zero Cloud Privacy</h3>
+                <span class="feature-title">Zero Cloud Privacy</span>
               </div>
               <p>Protect records behind Face ID, Touch ID, or a device PIN and store them in an encrypted local SQLite database. Your data never leaves your device.</p>
             </article>
@@ -835,12 +834,15 @@
                 photo log, descriptive AI notes, and exportable PDF reports. The app
                 runs a fine-tuned
                 <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">Google MedGemma 1.5 4B</a>
-                model locally through llama.cpp. Because inference happens on the
-                phone, your skin photos and health notes never reach a cloud server.
-                As a result, ActiDerm works in airplane mode and keeps every record
-                inside an encrypted local SQLite database.
+                model locally through llama.cpp. According to the
+                <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">ActiDerm Hugging Face model card (2026)</a>,
+                the Q4_K_M text decoder is 2.5 GB and the SigLIP vision projector is
+                0.85 GB. Because inference happens on the phone, your skin photos and
+                health notes never reach a cloud server. As a result, ActiDerm works
+                in airplane mode and keeps every record inside an encrypted local
+                SQLite database.
               </p>
-              <blockquote class="creator-quote">
+              <blockquote class="creator-quote" cite="https://actiderm.kashifkhan.dev/about">
                 “I built ActiDerm so people can track skin changes at home without
                 uploading private photos to a server. Everything runs on the phone,
                 so you stay in control of your own health data.”
@@ -981,6 +983,18 @@
               and ActiDerm was entered in the
               <a href="https://www.kaggle.com/competitions/med-gemma-impact-challenge" target="_blank" rel="noopener">Kaggle MedGemma Impact Challenge</a>.
             </p>
+            <p>
+              According to the ActiDerm technical specification (2026), the Q4_K_M
+              text decoder is 2.5 GB, the vision projector is 0.85 GB, sampling uses
+              2048 max tokens, and the engine unloads after 120 seconds idle.
+              Meanwhile, project benchmarks report about 18 tokens per second on
+              iPhone and 12–16 tokens per second on Android, according to the
+              ActiDerm inference performance notes (2026), with a memory footprint of
+              about 3.2 GB during active inference. According to Google's MedGemma 1.5
+              model card (2025), the base model is a 4B-parameter multimodal model
+              from Google Health AI Developer Foundations. The
+              <a href="https://github.com/KashifKhn/actiderm" target="_blank" rel="noopener">ActiDerm GitHub repository</a>
+              is MIT licensed, an OSI-approved open-source license.</p>
           </div>
 
           <div class="faq reveal" id="faq">

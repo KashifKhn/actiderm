@@ -732,11 +732,14 @@ button {
   margin-bottom: 9px;
 }
 
-.feature-card h3 {
+.feature-card .feature-title {
+  font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 700;
   margin: 0;
   letter-spacing: -0.01em;
+  line-height: 1.12;
+  color: var(--ink);
 }
 
 .feature-card p {
