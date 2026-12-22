@@ -3,7 +3,7 @@
   <channel>
     <title>ActiDerm Updates</title>
     <link>https://actiderm.kashifkhan.dev/</link>
-    <description>On-device AI skin tracking with MedGemma 1.5 4B GGUF, built privately for iOS and Android.</description>
+    <description>On-device AI skin tracking with MedGemma 1.5 4B GGUF, built privately for Android.</description>
     <language>en</language>
     <lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://actiderm.kashifkhan.dev/feed.xml" rel="self" type="application/rss+xml" />
