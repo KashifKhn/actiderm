@@ -6,7 +6,7 @@
     <title>ActiDerm — Track your skin health. Privately. On-device.</title>
     <meta
       name="description"
-      content="ActiDerm is a cross-platform Flutter skin-tracking companion powered by fine-tuned MedGemma GGUF running locally via llama.cpp. Zero cloud. Zero data sharing."
+      content="ActiDerm is an open-source Flutter skin-tracking app for Android, powered by a fine-tuned MedGemma GGUF model running locally via llama.cpp. Zero cloud. Zero data sharing."
     />
     <meta name="theme-color" content="#1B6B7B" />
     <link rel="icon" href="favicon.ico" />
@@ -22,7 +22,7 @@
     <meta property="og:title" content="ActiDerm — On-device AI skin tracking" />
     <meta
       property="og:description"
-      content="Track your skin health privately. Fine-tuned MedGemma 1.5 4B GGUF running locally on iOS and Android via llama.cpp."
+      content="Track your skin health privately. Fine-tuned MedGemma 1.5 4B GGUF running locally on Android via llama.cpp."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://actiderm.kashifkhan.dev/" />
@@ -35,7 +35,7 @@
     <meta name="twitter:title" content="ActiDerm — On-device AI skin tracking" />
     <meta
       name="twitter:description"
-      content="Track your skin health privately. Fine-tuned MedGemma 1.5 4B GGUF running locally on iOS and Android via llama.cpp."
+      content="Track your skin health privately. Fine-tuned MedGemma 1.5 4B GGUF running locally on Android via llama.cpp."
     />
     <meta name="twitter:image" content="https://actiderm.kashifkhan.dev/assets/og-image.png" />
     <script type="application/ld+json">
@@ -53,7 +53,7 @@
               "width": 512,
               "height": 512
             },
-            "description": "ActiDerm is an open-source, on-device AI skin tracking app powered by fine-tuned MedGemma 1.5 4B GGUF.",
+            "description": "ActiDerm is an open-source, on-device AI skin tracking app powered by a fine-tuned MedGemma 1.5 4B GGUF model.",
             "foundingDate": "2026",
             "founder": { "@id": "https://actiderm.kashifkhan.dev/#kashif-khan" },
             "sameAs": [
@@ -91,11 +91,11 @@
             "@id": "https://actiderm.kashifkhan.dev/#webpage",
             "url": "https://actiderm.kashifkhan.dev/",
             "name": "ActiDerm — Track your skin health. Privately. On-device.",
-            "description": "ActiDerm is a cross-platform Flutter skin-tracking companion powered by fine-tuned MedGemma GGUF running locally via llama.cpp. Zero cloud. Zero data sharing.",
+            "description": "ActiDerm is an open-source Flutter skin-tracking app for Android, powered by a fine-tuned MedGemma GGUF model running locally via llama.cpp. Zero cloud. Zero data sharing.",
             "isPartOf": { "@id": "https://actiderm.kashifkhan.dev/#website" },
             "about": { "@id": "https://actiderm.kashifkhan.dev/#software" },
             "author": { "@id": "https://actiderm.kashifkhan.dev/#kashif-khan" },
-            "dateModified": "2026-12-20",
+            "dateModified": "2026-12-22",
             "inLanguage": "en",
             "primaryImageOfPage": {
               "@type": "ImageObject",
@@ -109,13 +109,13 @@
             "@id": "https://actiderm.kashifkhan.dev/#software",
             "name": "ActiDerm",
             "applicationCategory": "HealthApplication",
-            "operatingSystem": "iOS, Android",
-            "description": "Cross-platform Flutter skin tracking companion with an interactive body map, chronological logs, PDF medical reports, and on-device MedGemma 1.5 4B GGUF analysis.",
+            "operatingSystem": "Android 7.0+ (arm64-v8a)",
+            "description": "Open-source Flutter skin tracking companion for Android with an interactive body map, chronological logs, PDF medical reports, and on-device MedGemma 1.5 4B GGUF analysis.",
             "url": "https://actiderm.kashifkhan.dev/",
             "license": "https://opensource.org/licenses/MIT",
             "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-            "softwareRequirements": "iOS or Android device with about 3.2 GB free RAM for local inference",
+            "softwareRequirements": "Android device (arm64-v8a) with about 3.2 GB free RAM for local inference",
             "author": { "@id": "https://actiderm.kashifkhan.dev/#kashif-khan" },
             "publisher": { "@id": "https://actiderm.kashifkhan.dev/#organization" },
             "featureList": [
@@ -125,19 +125,7 @@
               "Dermatologist-ready PDF reports",
               "Biometric lock and encrypted SQLite storage"
             ],
-            "screenshot": "https://actiderm.kashifkhan.dev/assets/actiderm-bodymap-1280.png",
             "datePublished": "2026-12-20"
-          },
-          {
-            "@type": "VideoObject",
-            "@id": "https://actiderm.kashifkhan.dev/#demo-video",
-            "name": "ActiDerm on-device skin tracking demo",
-            "description": "A short walkthrough of ActiDerm's interactive body map, spot analysis, and on-device MedGemma workflow.",
-            "thumbnailUrl": "https://actiderm.kashifkhan.dev/assets/actiderm-bodymap-1280.png",
-            "uploadDate": "2026-12-20",
-            "duration": "PT12S",
-            "contentUrl": "https://actiderm.kashifkhan.dev/assets/actiderm-demo.mp4",
-            "publisher": { "@id": "https://actiderm.kashifkhan.dev/#organization" }
           },
           {
             "@type": "BreadcrumbList",
@@ -156,7 +144,7 @@
                 "name": "What is ActiDerm?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "ActiDerm is an open-source, cross-platform Flutter app for tracking skin spots over time that runs its AI entirely on your phone. It combines an interactive front-and-back body map, a chronological photo log, descriptive MedGemma notes, and exportable PDF reports. ActiDerm uses a fine-tuned MedGemma 1.5 4B GGUF model running locally through llama.cpp, with Q4_K_M text decoder at 2.5 GB and a SigLIP vision projector at 0.85 GB. Photos, notes, and reports stay on your device inside an encrypted local SQLite database."
+                  "text": "ActiDerm is an open-source Flutter app for Android that tracks skin spots over time and runs its AI entirely on your phone. It combines an interactive front-and-back body map, a chronological photo log, descriptive MedGemma notes, and exportable PDF reports. ActiDerm uses a fine-tuned MedGemma 1.5 4B GGUF model running locally through llama.cpp, with a Q4_K_M text decoder at 2.5 GB and a SigLIP vision projector at 0.85 GB. Photos, notes, and reports stay on your device inside an encrypted local SQLite database."
                 }
               },
               {
@@ -172,7 +160,7 @@
                 "name": "Why is on-device AI better for skin privacy?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Skin photos are sensitive health data, and cloud apps must upload them to a server for analysis. In contrast, ActiDerm keeps every image, note, and PDF report inside an encrypted local SQLite (Drift) database protected by Face ID, Touch ID, or your device PIN."
+                  "text": "Skin photos are sensitive health data, and cloud apps must upload them to a server for analysis. In contrast, ActiDerm keeps every image, note, and PDF report inside an encrypted local SQLite (Drift) database protected by biometric unlock or your device PIN."
                 }
               },
               {
@@ -196,7 +184,7 @@
                 "name": "What are the device requirements for ActiDerm?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "ActiDerm targets iOS and Android. During active inference the app uses about 3.2 GB of RAM, producing roughly 18 tokens per second on iPhone with Apple Neural Engine or Metal and 12 to 16 tokens per second on ARM64 Android devices. The model unloads automatically after 120 seconds of idle time."
+                  "text": "ActiDerm targets Android (arm64-v8a, minSdk 24). During active inference the app uses about 3.2 GB of RAM, producing roughly 12 to 16 tokens per second on arm64 Android devices. The model unloads automatically after 120 seconds of idle time."
                 }
               },
               {
@@ -215,7 +203,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -224,7 +212,6 @@
   <body>
     <!-- Icon sprite -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
-      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.7 5 5 1.7-5 1.7L12 16.4l-1.7-5-5-1.7 5-1.7L12 3Z" /><path d="M19 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" /></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></symbol>
       <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></symbol>
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.5 7 9 4-1.5 7-4.6 7-9V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></symbol>
@@ -236,7 +223,6 @@
       <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4" /></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m0 0-5-5m5 5-5 5" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
       <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></symbol>
@@ -245,12 +231,9 @@
       <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /><path d="m3 17 9 5 9-5" /></symbol>
       <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 4 14 2.5-7h5" /></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18h2" /></symbol>
-      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z" /><path d="M8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 12v4M8.5 20h7M10 16h4v4h-4z" /></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.5 3h3l-6.6 7.6L21.7 21h-6l-4.7-6.1L5.6 21h-3l7-8L2.5 3h6.1l4.2 5.6L17.5 3Zm-1.1 16h1.7L7.1 4.9H5.3L16.4 19Z" /></symbol>
       <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9Z" /></symbol>
-      <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.7-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.3 2.8 2.2 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.2-.9-2.2-3.7ZM14.3 5.9c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.3Z" /></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.5 3.5c-.4-.2-.8 0-.8.5v16c0 .5.4.7.8.5l11-8c.3-.2.3-.7 0-.9l-11-8.1Z" /></symbol>
+      <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="m4 7.5 8 4.5 8-4.5M12 12v9" /></symbol>
     </svg>
 
     <!-- ===================== HEADER ===================== -->
@@ -262,17 +245,17 @@
         </a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#how-it-works">How It Works</a>
-          <a href="#on-device-ai">On-Device AI</a>
           <a href="#body-map">Body Map</a>
           <a href="#privacy-first">Privacy First</a>
+          <a href="#faq">FAQ</a>
           <a href="https://github.com/kashifkhn/actiderm#readme" target="_blank" rel="noopener">Docs</a>
           <a href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <div class="nav-cta">
           <a class="btn btn-ghost btn-sm" href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">Download GGUF Model</a>
           <a class="btn btn-primary btn-sm" href="#download">Download App</a>
-          <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">
-            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">
+            <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           </button>
         </div>
       </div>
@@ -284,85 +267,55 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <span class="pill">
-              <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
-              MedGemma 1.5 4B · 100% On-Device AI · Flutter Port of Sunny
-            </span>
             <h1>Track your skin health.<br />Privately. On-device.</h1>
             <p class="lead">
-              ActiDerm is the cross-platform Flutter skin-tracking companion that
-              helps you photograph, map, and compare skin spots over time. It is
-              powered by a fine-tuned MedGemma GGUF model running locally via
-              llama.cpp, so your photos stay on your phone with zero cloud and
-              zero data sharing.
+              ActiDerm is an open-source Flutter app for Android that helps you
+              photograph, map, and compare skin spots over time. A fine-tuned
+              MedGemma GGUF model runs entirely on your phone — no cloud, no data
+              sharing.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#download">
                 <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                Download for iOS &amp; Android
+                Download for Android
               </a>
               <a class="btn btn-ghost" href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">
                 <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
-                View on GitHub · Open Source
+                View on GitHub
               </a>
             </div>
             <div class="hero-meta">
-              <span><i class="ok"></i>No internet required</span>
+              <span><i class="ok"></i>Works offline</span>
               <i class="sep"></i>
               <span>MIT Licensed</span>
               <i class="sep"></i>
-              <span>Local Biometrics &amp; SQLite</span>
+              <span>Encrypted local storage</span>
             </div>
             <p class="author-line">
-              By <a href="/about">Kashif Khan</a>, creator of ActiDerm ·
-              <a href="/contact">Contact</a>
+              By <a href="https://kashifkhan.dev/" target="_blank" rel="noopener">Kashif Khan</a>, creator of ActiDerm ·
+              <a href="mailto:hi@kashifkhan.dev">hi@kashifkhan.dev</a>
             </p>
           </div>
 
-          <div class="phone-stage">
-            <div class="phone">
-              <div class="phone-screen">
-                <div class="app-status">
-                  <span>9:41</span>
-                  <span class="dots"><span class="bar"></span></span>
+          <div class="hero-visual reveal" style="--d: 90ms">
+            <div class="phone-scene" role="img" aria-label="ActiDerm app overview screen">
+              <span class="phone-ground" aria-hidden="true"></span>
+              <div class="phone3d">
+                <div class="p3d-front">
+                  <img
+                    src="assets/app-overview.png"
+                    alt="ActiDerm app overview: body coverage progress, scan stats, and the interactive body map"
+                    width="540"
+                    height="1011"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <span class="p3d-glare" aria-hidden="true"></span>
                 </div>
-                <div class="app-top">
-                  <span class="app-title">Body Map</span>
-                  <span class="app-sub">Tap a region to scan</span>
-                </div>
-                <div class="app-seg"><span class="on">Front</span><span>Back</span></div>
-                <div class="phone-body">
-                  <img src="assets/body_front.svg" alt="Human body front view with heatmap markers" width="1000" height="1000" loading="lazy" decoding="async" srcset="assets/body_front.svg 1000w" sizes="(max-width: 680px) 220px, 300px" />
-                  <span class="heat" style="left: 58%; top: 29%"></span>
-                  <span class="heat" style="left: 41%; top: 41%"></span>
-                  <span class="heat blue" style="left: 61%; top: 52%"></span>
-                  <span class="heat" style="left: 44%; top: 66%"></span>
-                </div>
-                <div class="phone-nav"><i class="on"></i><i></i><i></i><i></i></div>
+                <div class="p3d-back" aria-hidden="true"></div>
               </div>
             </div>
-
-            <div class="float-card fc-1">
-              <span class="ico"><svg class="icon"><use href="#i-pin" /></svg></span>
-              <div>
-                <strong>Upper Arm Spotted</strong>
-                <span>Heatmap · Moderate</span>
-              </div>
-            </div>
-            <div class="float-card fc-2">
-              <span class="ico teal"><svg class="icon"><use href="#i-cpu" /></svg></span>
-              <div>
-                <strong>llama.cpp local inference</strong>
-                <span>18 tokens / sec</span>
-              </div>
-            </div>
-            <div class="float-card fc-3">
-              <span class="ico teal"><svg class="icon"><use href="#i-spark" /></svg></span>
-              <div>
-                <strong>MedGemma AI</strong>
-                <span>Pattern uniform, monitoring recommended</span>
-              </div>
-            </div>
+            <p class="hero-caption">The ActiDerm app — coverage, scan stats, and the body map</p>
           </div>
         </div>
       </section>
@@ -376,279 +329,110 @@
                 <div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#i-cpu" /></svg></div>
                 <span class="feature-title">100% Offline AI</span>
               </div>
-              <p>MedGemma 1.5 4B in GGUF format runs locally through llama.cpp on your phone. Because there is no cloud service, your skin photos are never uploaded or shared.</p>
+              <p>MedGemma 1.5 4B runs on your phone through llama.cpp. There is no cloud service, so your skin photos never leave the device.</p>
             </article>
             <article class="feature-card reveal" style="--d: 90ms">
               <div class="feature-head">
                 <div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg></div>
                 <span class="feature-title">Interactive Body Map</span>
               </div>
-              <p>Tap regions on the front or back body map to log a spot. You can then compare size, border, and pattern changes over weeks or months in one visual timeline.</p>
+              <p>Tap a body region to log a spot, then compare size, border, and pattern changes over weeks or months in one timeline.</p>
             </article>
             <article class="feature-card reveal" style="--d: 180ms">
               <div class="feature-head">
                 <div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#i-file" /></svg></div>
-                <span class="feature-title">PDF Medical Reports</span>
+                <span class="feature-title">PDF Reports</span>
               </div>
-              <p>Generate a formatted PDF summary with spot photos, measurements, AI descriptions, and notes. You can share the report with your dermatologist at your next appointment.</p>
+              <p>Export a formatted summary with spot photos, measurements, and AI notes to share with your dermatologist.</p>
             </article>
             <article class="feature-card reveal" style="--d: 270ms">
               <div class="feature-head">
                 <div class="feature-ico"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></div>
-                <span class="feature-title">Zero Cloud Privacy</span>
+                <span class="feature-title">Private by Default</span>
               </div>
-              <p>Protect records behind Face ID, Touch ID, or a device PIN and store them in an encrypted local SQLite database. Your data never leaves your device.</p>
+              <p>Records live in an encrypted local SQLite database, protected by fingerprint unlock, face unlock, or your device PIN.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ===================== SPOT ANALYSIS / MODEL ===================== -->
+      <!-- ===================== HOW IT WORKS ===================== -->
       <section class="section" id="how-it-works">
-        <div class="wrap spot-split">
-          <div class="spot-visual reveal">
-            <div class="spot-phone">
-              <div class="spot-screen">
-                <div class="spot-shot"></div>
-                <div class="spot-top"><span class="spot-x">✕</span><span class="spot-done">Done</span></div>
-                <div class="scan-bar"></div>
-              </div>
-            </div>
-            <div class="spot-float">
-              <strong>Spot Analysis</strong>
-              <div class="row"><span><i class="bullet"></i>Pattern</span><b>Uniform</b></div>
-              <div class="row"><span><i class="bullet"></i>Suggested</span><b>Routine check</b></div>
-            </div>
-          </div>
-
-          <div class="spot-copy reveal" style="--d: 120ms">
-            <h2>On-Device MedGemma 1.5 4B GGUF</h2>
-            <p>
-              Fine-tuned MedGemma capabilities are converted to GGUF for offline
-              use. Because the weights run locally via llama.cpp, zero data leaves
-              your device even in airplane mode. As a result, every analysis and
-              image stays on your phone.
-            </p>
-            <div class="model-chips">
-              <span class="model-chip">
-                <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
-                <b>2.5 GB</b>&nbsp;Text Decoder
-              </span>
-              <span class="model-chip">
-                <svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg>
-                <b>0.85 GB</b>&nbsp;SigLIP Vision Projector
-              </span>
-              <span class="model-chip">
-                <svg class="icon" aria-hidden="true"><use href="#i-activity" /></svg>
-                Quantization&nbsp;<b>Q4_K_M</b>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== ON-DEVICE AI ===================== -->
-      <section class="section section-soft" id="on-device-ai">
         <div class="wrap">
           <div class="section-head reveal">
-            <span class="eyebrow"><span class="dot"></span>Local llama.cpp inference · Zero cloud dependency</span>
-            <h2 class="h2">On-Device AI Made Private &amp; Fast</h2>
+            <span class="eyebrow"><span class="dot"></span>Three steps, zero servers</span>
+            <h2 class="h2">How ActiDerm Works</h2>
             <p class="section-sub">
-              Fine-tuned MedGemma 1.5 4B GGUF running locally on iOS &amp; Android.
-              Offline analysis that keeps your personal health records entirely on
-              your phone.
+              Everything runs on your phone: the app, the model, and your records.
             </p>
           </div>
 
-          <ol class="steps-grid">
-            <li class="step-card reveal" style="--d: 0ms">
-              <div class="step-art">
-                <svg viewBox="0 0 150 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M18 104c3-16 12-27 29-30l42-10c11-3 20 1 26 10l17 30H18Z" fill="#f3d6bd" stroke="#e2b892" stroke-width="1.8" />
-                  <path d="M18 104c3-16 12-27 29-30l42-10c11-3 20 1 26 10" fill="none" stroke="#e2b892" stroke-width="1.8" />
-                  <g transform="rotate(-9 75 52)">
-                    <rect x="50" y="8" width="44" height="82" rx="9" fill="#fff" stroke="#cfe0e5" stroke-width="2" />
-                    <rect x="55" y="16" width="34" height="64" rx="5" fill="#f3d6bd" />
-                    <circle cx="73" cy="42" r="6" fill="#7b4527" opacity=".82" />
-                    <circle cx="73" cy="42" r="15" fill="none" stroke="#1b6b7b" stroke-width="1.6" stroke-dasharray="3 3" />
-                    <rect x="69" y="11" width="14" height="3" rx="1.5" fill="#dbe7eb" />
-                  </g>
-                  <path d="M108 80c8-9 16-13 24-12 7 1 11 7 8 13-3 7-11 11-22 12l-11 1 1-14Z" fill="#f3d6bd" stroke="#e2b892" stroke-width="1.8" />
-                  <path d="M112 78c4-5 9-8 15-8" stroke="#e6c1a1" stroke-width="1.6" stroke-linecap="round" />
-                  <path d="M24 27l1.6 4.9L30.5 33.5l-4.9 1.6L24 40l-1.6-4.9L17.5 33.5l4.9-1.6L24 27Z" fill="#2a8798" />
-                </svg>
+          <ol class="steps-list">
+            <li class="reveal" style="--d: 0ms">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Photograph &amp; map</h3>
+                <p>Take a photo of a skin spot and pin it to the body map. Every entry gets a consistent place in your timeline.</p>
               </div>
-              <div class="step-kicker">01 / Map &amp; Snap</div>
-              <p>Take a photo of a skin spot and log its exact anatomical location on your interactive body map. This gives every image a consistent place in your timeline.</p>
             </li>
-
-            <li class="step-card reveal" style="--d: 90ms">
-              <div class="step-art">
-                <svg viewBox="0 0 150 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="10" y="36" width="34" height="34" rx="6" fill="#e8f2f4" stroke="#1b6b7b" stroke-width="2" />
-                  <rect x="19" y="45" width="16" height="16" rx="2" fill="#fff" stroke="#1b6b7b" stroke-width="1.4" />
-                  <path d="M23 32v4M31 32v4M23 70v4M31 70v4M6 44h4M6 62h4M44 44h4M44 62h4" stroke="#1b6b7b" stroke-width="1.6" stroke-linecap="round" />
-                  <path d="M50 53h12" stroke="#9fb4bd" stroke-width="1.6" stroke-dasharray="3 3" />
-                  <circle cx="77" cy="24" r="5" fill="#e8f2f4" stroke="#1b6b7b" stroke-width="1.6" />
-                  <circle cx="95" cy="40" r="5" fill="#e8f2f4" stroke="#1b6b7b" stroke-width="1.6" />
-                  <circle cx="73" cy="50" r="5" fill="#e8f2f4" stroke="#1b6b7b" stroke-width="1.6" />
-                  <circle cx="93" cy="68" r="5" fill="#e8f2f4" stroke="#1b6b7b" stroke-width="1.6" />
-                  <circle cx="72" cy="78" r="4" fill="#f59e0b" opacity=".8" />
-                  <path d="M80 28l10 9M81 33l-5 13M89 44l-11 3M87 62l-8-8M77 55l-2 19M81 74l8-5" stroke="#9fb4bd" stroke-width="1.4" />
-                  <path d="M101 52h9m0 0-3.5-3.5M110 52l-3.5 3.5" stroke="#9fb4bd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  <rect x="116" y="38" width="28" height="28" rx="8" fill="#fff" stroke="#e6d6de" stroke-width="1.8" />
-                  <path d="M126 52c0-4 3-7 6-7 2 0 3 1.5 3 3 0 2.5-3 3-3 5.5 0 2 1.5 3 3 3" stroke="#a86787" stroke-width="1.8" stroke-linecap="round" />
-                  <text x="130" y="76" text-anchor="middle" font-family="Outfit, sans-serif" font-size="5.6" font-weight="700" fill="#1b6b7b">llama.cpp</text>
-                </svg>
+            <li class="reveal" style="--d: 90ms">
+              <span class="step-num">02</span>
+              <div>
+                <h3>On-device analysis</h3>
+                <p>llama.cpp runs the GGUF text model and vision projector locally. The model returns a descriptive note — pattern, border, and a suggested follow-up.</p>
               </div>
-              <div class="step-kicker">02 / Local Inference</div>
-              <p>llama.cpp processes the GGUF text model and vision projector directly on your device's NPU or CPU. Because inference is local, no image or prompt leaves your phone.</p>
             </li>
-
-            <li class="step-card reveal" style="--d: 180ms">
-              <div class="step-art">
-                <svg viewBox="0 0 150 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="34" y="10" width="76" height="88" rx="8" fill="#fff" stroke="#cfe0e5" stroke-width="2" />
-                  <rect x="44" y="20" width="13" height="13" rx="3" fill="#e8f2f4" stroke="#1b6b7b" stroke-width="1.4" />
-                  <text x="62" y="26" font-family="Outfit, sans-serif" font-size="7.4" font-weight="700" fill="#0e1b25">AI Analysis</text>
-                  <text x="44" y="43" font-family="Outfit, sans-serif" font-size="5.2" fill="#7d8b97">Description</text>
-                  <path d="M44 50h52M44 56h52M44 62h38" stroke="#b9c8d0" stroke-width="1.5" stroke-linecap="round" />
-                  <text x="44" y="75" font-family="Outfit, sans-serif" font-size="5.2" fill="#7d8b97">Pattern</text>
-                  <rect x="44" y="79" width="24" height="11" rx="5.5" fill="#e8f2f4" />
-                  <text x="56" y="87" text-anchor="middle" font-family="Outfit, sans-serif" font-size="5.4" font-weight="700" fill="#1b6b7b">Graph</text>
-                  <rect x="72" y="79" width="28" height="11" rx="5.5" fill="#fff4dd" />
-                  <text x="86" y="87" text-anchor="middle" font-family="Outfit, sans-serif" font-size="5.4" font-weight="700" fill="#b4740a">Pattern</text>
-                  <path d="M120 24l2.4 6.2 6.2 2.4-6.2 2.4-2.4 6.2-2.4-6.2-6.2-2.4 6.2-2.4L120 24Z" fill="#2a8798" />
-                  <path d="M22 34l1.8 4.6L28.4 40.4l-4.6 1.8L22 46.8l-1.8-4.6L15.6 40.4l4.6-1.8L22 34Z" fill="#f59e0b" opacity=".75" />
-                </svg>
+            <li class="reveal" style="--d: 180ms">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Track &amp; share</h3>
+                <p>Compare scans across months, and export a PDF report with photos and notes to bring to your dermatologist.</p>
               </div>
-              <div class="step-kicker">03 / Descriptive AI Insights</div>
-              <p>MedGemma generates descriptive skin reports including pattern consistency, border notes, and follow-up suggestions. You can save each note alongside the original photo for comparison.</p>
-            </li>
-
-            <li class="step-card reveal" style="--d: 270ms">
-              <div class="step-art">
-                <svg viewBox="0 0 150 104" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="14" y="12" width="44" height="36" rx="6" fill="#efcdb2" stroke="#fff" stroke-width="3" />
-                  <circle cx="37" cy="31" r="5.5" fill="#7b4527" opacity=".78" />
-                  <path d="M65 30h14m0 0-4-4m4 4-4 4" stroke="#9fb4bd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  <rect x="90" y="12" width="44" height="36" rx="6" fill="#efcdb2" stroke="#fff" stroke-width="3" />
-                  <circle cx="112" cy="30" r="4" fill="#7b4527" opacity=".78" />
-                  <rect x="18" y="56" width="112" height="40" rx="7" fill="#fff" stroke="#cfe0e5" stroke-width="2" />
-                  <path d="M27 68v10M27 68h9M27 74h7" stroke="#b9c8d0" stroke-width="1.4" stroke-linecap="round" />
-                  <path d="M44 84l14-10 12 6 14-14 12 4 14-12" stroke="#2a8798" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M110 58l0 0" stroke="#2a8798" stroke-width="2" />
-                  <circle cx="110" cy="58" r="3" fill="#1b6b7b" />
-                  <circle cx="27" cy="62" r="1.6" fill="#f59e0b" />
-                </svg>
-              </div>
-              <div class="step-kicker">04 / Chronological Logs</div>
-              <p>Track change metrics over months or years and identify spot evolution trends. For example, a 2024 measurement of 3.2 mm can be compared directly with a 2025 reading of 2.8 mm.</p>
             </li>
           </ol>
 
-          <div class="arch-grid">
-            <div class="spec-card reveal" style="--d: 80ms">
-              <h3>Technical Architecture</h3>
-              <dl class="spec-list">
-                <div class="spec-row">
-                  <dt class="k">Text model</dt>
-                  <dd class="v mono"><code>actiderm-medgemma-1.5-4b-q4_k_m.gguf</code></dd>
-                  <dd class="v metric">2.5 GB</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="k">Vision projector</dt>
-                  <dd class="v mono"><code>actiderm-medgemma-1.5-4b-mmproj-f16.gguf</code></dd>
-                  <dd class="v metric">0.85 GB</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="k">Sampling</dt>
-                  <dd class="v full">Temperature 0.5, Top_p 0.95, Top_k 64, 2048 max tokens</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="k">Inference Engine</dt>
-                  <dd class="v full">llama_cpp_dart with automatic 120s idle unload</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="spec-card reveal" style="--d: 160ms">
-              <h3>Inference Performance</h3>
-              <dl class="spec-list">
-                <div class="spec-row">
-                  <dt class="k">iPhone</dt>
-                  <dd class="v">Apple Neural Engine / Metal</dd>
-                  <dd class="v metric">~18 tokens/sec</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="k">Android</dt>
-                  <dd class="v">ARM64-v8a</dd>
-                  <dd class="v metric">~12–16 tokens/sec</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="k">Memory footprint</dt>
-                  <dd class="v full"><b>~3.2 GB</b> during active inference</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="k">Energy efficiency</dt>
-                  <dd class="v full">Low power local inference, fully offline</dd>
-                </div>
-              </dl>
-            </div>
+          <div class="fact-card reveal" style="--d: 120ms">
+            <h3>Model facts</h3>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt class="k">Text model</dt>
+                <dd class="v mono"><code>actiderm-medgemma-1.5-4b-q4_k_m.gguf</code></dd>
+                <dd class="v metric">2.5 GB</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="k">Vision projector</dt>
+                <dd class="v mono"><code>actiderm-medgemma-1.5-4b-mmproj-f16.gguf</code></dd>
+                <dd class="v metric">0.85 GB</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="k">Quantization</dt>
+                <dd class="v full">Q4_K_M · temperature 0.5, top_p 0.95, top_k 64, 2048 max tokens</dd>
+              </div>
+              <div class="spec-row">
+                <dt class="k">Inference</dt>
+                <dd class="v full">llama.cpp via llama_cpp_dart · ~12–16 tokens/sec on arm64 Android · ~3.2 GB RAM · unloads after 120 s idle</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
       <!-- ===================== BODY MAP ===================== -->
-      <section class="section" id="body-map">
+      <section class="section section-soft" id="body-map">
         <div class="wrap">
           <div class="section-head reveal">
-            <span class="eyebrow"><span class="dot"></span>Interactive anatomical body mapping</span>
-            <h2 class="h2">Interactive Body Mapping &amp; Spot Tracking</h2>
+            <span class="eyebrow"><span class="dot"></span>Front and back anatomical map</span>
+            <h2 class="h2">Pin spots to your body map</h2>
             <p class="section-sub">
-              Tap body regions to register, inspect, and track skin spots over time.
-              Maintain a complete visual chronological log right on your device.
+              Tap a region to register a spot. Every scan stays attached to its
+              location, so comparisons stay honest over months and years.
             </p>
           </div>
 
-          <div class="map-grid">
-            <!-- Directory -->
-            <div class="panel reveal" style="--d: 60ms">
+          <div class="map-solo reveal" style="--d: 80ms">
+            <div class="panel map-panel">
               <div class="panel-head">
-                <h3>Registered Spots Directory</h3>
-              </div>
-              <div class="search">
-                <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
-                <input id="spotSearch" type="search" placeholder="Search spots…" aria-label="Search spots" />
-              </div>
-              <div class="spot-list" id="spotList">
-                <div class="spot-item" data-search="spot 1 upper left arm active uniform">
-                  <div class="t"><span class="dot teal"></span>Spot #1 · Upper Left Arm</div>
-                  <div class="s">Active · Last checked: 3 days ago · Uniform</div>
-                </div>
-                <div class="spot-item" data-search="spot 2 lower back right monitored">
-                  <div class="t"><span class="dot"></span>Spot #2 · Lower Back Right</div>
-                  <div class="s">Monitored · Last checked: 2 weeks ago</div>
-                </div>
-                <div class="spot-item" data-search="spot 3 left shoulder routine check">
-                  <div class="t"><span class="dot"></span>Spot #3 · Left Shoulder</div>
-                  <div class="s">Routine check · 1 month ago</div>
-                </div>
-                <div class="spot-item" data-search="spot 4 right forearm new scan">
-                  <div class="t"><span class="dot green"></span>Spot #4 · Right Forearm</div>
-                  <div class="s">New scan · 1 day ago</div>
-                </div>
-              </div>
-              <button class="add-spot" type="button">
-                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
-                Add New Skin Spot
-              </button>
-            </div>
-
-            <!-- Body map -->
-            <div class="panel map-panel reveal" style="--d: 120ms">
-              <div class="panel-head">
-                <h3>Interactive Human Body Map</h3>
+                <h3>Body map</h3>
                 <div class="view-toggle" role="group" aria-label="Body view">
                   <button type="button" class="on" data-view="front">Front View</button>
                   <button type="button" data-view="back">Back View</button>
@@ -656,492 +440,175 @@
               </div>
               <div class="body-stage" id="bodyStage" data-view="front">
                 <div class="figure front">
-                  <img src="assets/body_front.svg" alt="Human body map — front view with spot markers" width="1000" height="1000" loading="lazy" decoding="async" srcset="assets/body_front.svg 1000w" sizes="(max-width: 680px) 56vw, 390px" />
+                  <img src="assets/body_front.svg" alt="Body map — front view with spot markers" width="1000" height="1000" loading="lazy" decoding="async" />
                   <span class="marker teal" style="left: 62%; top: 29%" aria-hidden="true"></span>
                   <span class="marker" style="left: 48%; top: 43%" aria-hidden="true"></span>
-                  <span class="marker" style="left: 40%; top: 50%" aria-hidden="true"></span>
-                  <span class="marker teal" style="left: 55%; top: 66%" aria-hidden="true"></span>
-                  <span class="map-label" style="left: 62%; top: 25%"><b>Upper Left Arm</b>Spot #1 (Active)</span>
+                  <span class="marker" style="left: 60%; top: 21%" aria-hidden="true"></span>
+                  <span class="marker green" style="left: 33%; top: 39%" aria-hidden="true"></span>
                 </div>
                 <div class="figure back">
-                  <img src="assets/body_back.svg" alt="Human body map — back view with spot markers" width="1000" height="1000" loading="lazy" decoding="async" srcset="assets/body_back.svg 1000w" sizes="(max-width: 680px) 56vw, 390px" />
-                  <span class="marker teal" style="left: 39%; top: 31%" aria-hidden="true"></span>
-                  <span class="marker" style="left: 52%; top: 48%" aria-hidden="true"></span>
-                  <span class="marker teal" style="left: 59%; top: 62%" aria-hidden="true"></span>
-                  <span class="map-label" style="left: 46%; top: 49%"><b>Lower Back</b>Spot #3 (Monitored)</span>
+                  <img src="assets/body_back.svg" alt="Body map — back view with spot markers" width="1000" height="1000" loading="lazy" decoding="async" />
+                  <span class="marker teal" style="left: 61%; top: 31%" aria-hidden="true"></span>
+                  <span class="marker" style="left: 50%; top: 38%" aria-hidden="true"></span>
+                  <span class="marker" style="left: 59%; top: 21%" aria-hidden="true"></span>
+                  <span class="marker green" style="left: 34%; top: 40%" aria-hidden="true"></span>
                 </div>
               </div>
-            </div>
-
-            <!-- History -->
-            <div class="panel reveal" style="--d: 180ms">
-              <div class="panel-head">
-                <h3>Chronological History &amp; PDF Reporting</h3>
-              </div>
-              <div class="compare">
-                <div class="compare-card">
-                  <div class="date"><time datetime="2024-01">Jan 2024</time></div>
-                  <div class="skin" aria-hidden="true"></div>
-                  <div class="compare-meta">Size: <b>3.2mm</b><br />Pattern: <b>Uniform</b><br />Border: <b>Well-defined</b></div>
-                </div>
-                <span class="compare-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-right" /></svg></span>
-                <div class="compare-card">
-                  <div class="date"><time datetime="2025-01">Jan 2025</time></div>
-                  <div class="skin small" aria-hidden="true"></div>
-                  <div class="compare-meta">Size: <b>2.8mm</b><br />Pattern: <b>Uniform</b><br />Border: <b>Well-defined</b></div>
-                </div>
-              </div>
-              <div class="ai-note"><b>MedGemma 1.5 4B:</b> No significant morphology changes detected.</div>
-              <div class="pdf-tile">
-                <div>
-                  <strong>Generate Dermatologist PDF Report</strong>
-                  <span>Generate dermatologist PDF report to share with practitioner with images and AI summary.</span>
-                </div>
-                <div class="pdf-thumb" aria-hidden="true">
-                  <i class="pdf-head"></i>
-                  <i class="pdf-line"></i>
-                  <i class="pdf-line short"></i>
-                  <div class="pdf-imgs"><span></span><span></span><span></span><span></span></div>
-                </div>
-              </div>
-              <button class="add-spot" type="button" style="margin-top: 10px">
-                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-                Export Full PDF Report
-              </button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ===================== PRIVACY ===================== -->
-      <section class="section section-soft" id="privacy-first">
+      <section class="section" id="privacy-first">
         <div class="wrap">
           <div class="section-head reveal">
-            <span class="eyebrow"><span class="dot"></span>Zero cloud · 100% private · Open source</span>
-            <h2 class="h2">Zero Cloud. 100% On-Device Privacy.</h2>
+            <span class="eyebrow"><span class="dot"></span>Zero cloud, open source</span>
+            <h2 class="h2">Your records never leave your phone</h2>
             <p class="section-sub">
-              Your health records are entirely yours. No cloud storage, no image
-              uploads, no data collection. Powered by local AI and open-source
-              architecture.
+              Skin photos are sensitive health data. ActiDerm is built so there is
+              no server to send them to.
             </p>
           </div>
 
           <div class="privacy-grid-3">
             <article class="p-card reveal" style="--d: 0ms">
               <div class="p-ico"><svg class="icon" aria-hidden="true"><use href="#i-fingerprint" /></svg></div>
-              <h3>Biometric Device Lock</h3>
-              <p>Protect sensitive health records with Face ID, Touch ID, or a device PIN through local_auth. As a result, nobody can open your spot history without passing biometric or device authentication first.</p>
+              <h3>Biometric lock</h3>
+              <p>Spot history is protected with fingerprint unlock, face unlock, or your device PIN through local_auth.</p>
             </article>
             <article class="p-card reveal" style="--d: 90ms">
               <div class="p-ico"><svg class="icon" aria-hidden="true"><use href="#i-db" /></svg></div>
-              <h3>Encrypted SQLite Storage</h3>
-              <p>All spots, notes, and records are stored locally in an encrypted Drift (SQLite) database. However, nothing is synced to an external server, so your health history stays on the device you own.</p>
+              <h3>Encrypted local storage</h3>
+              <p>Spots, notes, and reports are stored in an encrypted Drift (SQLite) database on the device. Nothing syncs outward.</p>
             </article>
             <article class="p-card reveal" style="--d: 180ms">
-              <h3>Zero-Cloud Local Pipeline</h3>
-              <div class="flow">
-                <div class="flow-node">
-                  <svg class="icon"><use href="#i-camera" /></svg>
-                  <span>Camera Snap</span><em>Device</em>
-                </div>
-                <svg class="flow-arrow"><use href="#i-arrow-right" /></svg>
-                <div class="flow-node">
-                  <svg class="icon"><use href="#i-cpu" /></svg>
-                  <span>Local RAM</span><em>Device</em>
-                </div>
-                <svg class="flow-arrow"><use href="#i-arrow-right" /></svg>
-                <div class="flow-node">
-                  <svg class="icon"><use href="#i-spark" /></svg>
-                  <span>llama.cpp</span><em>Local AI</em>
-                </div>
-                <svg class="flow-arrow"><use href="#i-arrow-right" /></svg>
-                <div class="flow-node">
-                  <svg class="icon"><use href="#i-db" /></svg>
-                  <span>Drift DB</span><em>Local Storage</em>
-                </div>
-              </div>
-              <p class="flow-note">No internet required for scanning or inference.</p>
+              <div class="p-ico"><svg class="icon" aria-hidden="true"><use href="#i-cloud-off" /></svg></div>
+              <h3>No cloud pipeline</h3>
+              <p>Camera, analysis, and storage all happen on the phone. Scanning and inference work in airplane mode.</p>
             </article>
           </div>
 
-          <div class="privacy-grid-4">
-            <article class="p-card reveal" style="--d: 0ms">
-              <div class="p-ico github"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></div>
-              <h3>GitHub Repository</h3>
-              <a class="p-link" href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">github.com/kashifkhn/actiderm</a>
-              <p>Explore the Flutter source code, Riverpod state management, Drift database, and llama_cpp_dart integration on GitHub. The repository is public, MIT licensed, and open to contributions and issue reports.</p>
-            </article>
-            <article class="p-card reveal" style="--d: 90ms">
-              <div class="emoji-ico" aria-hidden="true">🤗</div>
-              <h3>HuggingFace Model Files</h3>
-              <a class="p-link" href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">zarqankhn/actiderm-medgemma-1.5-4b-gguf</a>
-              <p>Download the fine-tuned MedGemma 1.5 4B GGUF text model (2.5 GB) and the SigLIP vision projector (0.85 GB) from Hugging Face. You can run both files locally with llama.cpp on supported iOS and Android devices.</p>
-            </article>
-            <article class="p-card reveal" style="--d: 180ms">
-              <div class="p-ico"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></div>
-              <h3>MIT Open Source License</h3>
-              <p>Free, transparent, and community driven under the MIT License. ActiDerm is ported from Daniel Bourke's original iOS Sunny project, so anyone can audit the privacy claims or contribute improvements.</p>
-            </article>
-            <article class="p-card reveal" style="--d: 270ms">
-              <div class="p-ico"><svg class="icon" aria-hidden="true"><use href="#i-trophy" /></svg></div>
-              <h3>MedGemma Impact Challenge</h3>
-              <p>Built on Google's MedGemma 1.5 4B model and fine-tuned for skin tracking as an entry in the Kaggle MedGemma Impact Challenge. The challenge highlights practical, open health AI applications.</p>
-            </article>
-          </div>
+          <p class="oss-line reveal">
+            The full source is public under the MIT license — a Flutter port of
+            Daniel Bourke's <a href="https://github.com/mrdbourke/sunny" target="_blank" rel="noopener">Sunny project</a>, built on
+            <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">Google's MedGemma 1.5 4B</a>,
+            entered in the <a href="https://www.kaggle.com/competitions/med-gemma-impact-challenge" target="_blank" rel="noopener">Kaggle MedGemma Impact Challenge</a>.
+          </p>
 
           <div class="cta reveal" id="download">
-            <p class="cta-title">Take Control of Your Skin Health Today.</p>
-            <p>Download ActiDerm for iOS and Android · Completely free &amp; open source.</p>
+            <p class="cta-title">Get ActiDerm</p>
+            <p>Free and open source. Requires an Android device (arm64) with about 3.2 GB of free RAM.</p>
             <div class="store-btns">
               <a class="store-btn" href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">
-                <svg aria-hidden="true"><use href="#i-apple" /></svg>
-                <span><small>Download on the</small>App Store</span>
+                <svg aria-hidden="true"><use href="#i-github" /></svg>
+                <span><small>Source, builds &amp; releases</small>GitHub</span>
               </a>
-              <a class="store-btn" href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">
-                <svg class="play-logo" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#4285F4" d="M3.6 2.3A1 1 0 0 0 3 3.2v17.6a1 1 0 0 0 .6.9L13 12 3.6 2.3Z" />
-                  <path fill="#34A853" d="M3.6 2.3c.3-.2.8-.2 1.2 0l11 6.3-2.6 3.4-9.6-9.7Z" />
-                  <path fill="#FBBC04" d="m17.2 16.6-3.6-4.6 3.6-4.6 3.3 1.9c1 .6 1 2 0 2.6l-3.3 1.7Z" />
-                  <path fill="#EA4335" d="M3.6 21.7 13 12l2.4 4.6-10.6 6.1c-.5.3-1 .2-1.2 0Z" />
-                </svg>
-                <span><small>Get it on</small>Google Play</span>
+              <a class="store-btn" href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#i-download" /></svg>
+                <span><small>GGUF model files</small>Hugging Face</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ===================== OVERVIEW / FAQ / SOURCES ===================== -->
-      <section class="section" id="overview">
+      <!-- ===================== FAQ ===================== -->
+      <section class="section section-soft" id="faq-section">
         <div class="wrap">
-          <div class="section-head reveal">
-            <span class="eyebrow"><span class="dot"></span>Open-source skin tracking · Built by Kashif Khan</span>
-            <h2 class="h2">What Is ActiDerm and Why Does It Run On-Device?</h2>
-            <p class="section-sub">
-              ActiDerm is an open-source Flutter app that helps you photograph, map,
-              and compare skin spots over time without uploading photos to a server.
-            </p>
-          </div>
-
-          <p class="citation-passage reveal">
-            ActiDerm is an open-source, on-device AI skin tracking application for
-            iOS and Android that helps people photograph, locate, and compare skin
-            spots over time. The Flutter app combines an interactive front-and-back
-            body map, a chronological photo log, descriptive MedGemma notes, and
-            exportable PDF reports. Its Q4_K_M text decoder is 2.5 GB and its SigLIP
-            vision projector is 0.85 GB, according to the project's Hugging Face
-            model card (2026), and both files run locally through llama.cpp. Because
-            inference happens on the phone, the app works in airplane mode with zero
-            cloud uploads. Records are stored in an encrypted local Drift (SQLite)
-            database protected by Face ID, Touch ID, or a device PIN. The project is
-            MIT licensed, open source on GitHub, and was entered in the Kaggle
-            MedGemma Impact Challenge (2025).
-          </p>
-
-          <div class="learn-grid">
-            <article class="learn-card reveal">
-              <h3>What is ActiDerm?</h3>
-              <p>
-                ActiDerm is an open-source, cross-platform Flutter skin-tracking app
-                that I built as a port of Daniel Bourke's
-                <a href="https://github.com/mrdbourke/sunny" target="_blank" rel="noopener">Sunny project</a>.
-                It pairs an interactive front-and-back body map with a chronological
-                photo log, descriptive AI notes, and exportable PDF reports. The app
-                runs a fine-tuned
-                <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">Google MedGemma 1.5 4B</a>
-                model locally through llama.cpp. Its Q4_K_M text decoder is
-                2.5 GB and its SigLIP vision projector is 0.85 GB, according to the
-                <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">project's Hugging Face model card (2026)</a>.
-                Because inference happens on the phone, your skin photos and
-                health notes never reach a cloud server. As a result, the app works
-                in airplane mode and keeps every record inside an encrypted local
-                SQLite database.
-              </p>
-              <blockquote class="creator-quote" cite="https://actiderm.kashifkhan.dev/about">
-                “I built ActiDerm so people can track skin changes at home without
-                uploading private photos to a server. Everything runs on the phone,
-                so you stay in control of your own health data.”
-                <footer>
-                  — <a href="/about">Kashif Khan</a>, software engineer and creator of ActiDerm
-                </footer>
-              </blockquote>
-            </article>
-
-            <article class="learn-card reveal" style="--d: 80ms">
-              <h3>Why is on-device AI better for skin photos?</h3>
-              <p>
-                Skin photos are sensitive personal health data. Most cloud-based skin
-                apps must upload each image to a remote server before analysis, which
-                creates copies you cannot see or delete. In contrast, ActiDerm runs the
-                2.5 GB text decoder and 0.85 GB vision projector entirely on your device.
-                However, local AI is not free of trade-offs.
-              </p>
-              <ul class="check-list">
-                <li><strong>Zero cloud uploads:</strong> Zero bytes of photo data are sent to ActiDerm servers, because no such servers exist.</li>
-                <li><strong>Works offline:</strong> Analysis runs in airplane mode using llama.cpp and MedGemma 1.5 4B GGUF.</li>
-                <li><strong>Biometric lock:</strong> Face ID, Touch ID, or a device PIN protects records through local_auth.</li>
-                <li><strong>Portable reports:</strong> You can export a dermatologist-ready PDF report without syncing accounts.</li>
-              </ul>
-              <p>
-                On the other hand, running a 4B-parameter model locally needs about
-                3.2 GB of free RAM during active inference, and performance depends on
-                your phone's chip. You can check the requirements before installing;
-                make sure your device has enough free memory for smooth results.
-              </p>
-              <p class="tip-line">
-                <strong>Tip:</strong> Retake photos with the same lighting and distance
-                so chronological changes are easier to compare.
-              </p>
-            </article>
-          </div>
-
-          <figure class="demo-figure reveal">
-            <video
-              controls
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              poster="assets/actiderm-bodymap-1280.png"
-              width="1280"
-              height="720"
-            >
-              <source src="assets/actiderm-demo.mp4" type="video/mp4" />
-              Your browser does not support embedded video. You can still explore the
-              interactive body map and spot tracking features on this page.
-            </video>
-            <figcaption>
-              ActiDerm demo: an interactive body map, local spot analysis, and
-              chronological skin tracking that runs fully on-device.
-            </figcaption>
-          </figure>
-
-          <div class="example-card reveal" id="example">
-            <h3>Example: Tracking a Spot Over 12 Months</h3>
-            <p>
-              For example, a user photographs a mole on the upper left arm in
-              <time datetime="2024-01">January 2024</time>, logs its position on the body
-              map, and records a size of <strong>3.2 mm</strong> with a uniform pattern and
-              well-defined border. When they repeat the scan in
-              <time datetime="2025-01">January 2025</time>, ActiDerm measures
-              <strong>2.8 mm</strong> and stores both entries next to each other.
-            </p>
-            <ol class="example-steps">
-              <li>Open the body map and select the upper left arm region.</li>
-              <li>Take a well-lit photo of the spot and save the first measurement.</li>
-              <li>Repeat the scan after a few months from the same angle.</li>
-              <li>Compare the two entries and export a PDF report for your dermatologist.</li>
-            </ol>
-            <figure class="screenshot-figure">
-              <img
-                src="assets/actiderm-bodymap-1280.png"
-                srcset="assets/actiderm-bodymap-640.png 640w, assets/actiderm-bodymap-1280.png 1280w"
-                sizes="(max-width: 680px) 100vw, 640px"
-                width="1280"
-                height="720"
-                loading="lazy"
-                decoding="async"
-                alt="ActiDerm interactive body map with front and back views, spot markers, and a chronological history panel"
-              />
-              <figcaption>
-                The ActiDerm body map shows front and back markers alongside
-                chronological spot history and PDF reporting controls.
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="table-wrap reveal">
-            <h3>ActiDerm vs Cloud-Based Skin Tracking Apps</h3>
-            <table class="compare-table">
-              <thead>
-                <tr>
-                  <th scope="col">Feature</th>
-                  <th scope="col">ActiDerm</th>
-                  <th scope="col">Cloud-based skin apps</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Where analysis runs</th>
-                  <td>On your phone with llama.cpp and MedGemma 1.5 4B GGUF</td>
-                  <td>On remote cloud servers</td>
-                </tr>
-                <tr>
-                  <th scope="row">Photo uploads</th>
-                  <td>0 photos uploaded, fully offline capable</td>
-                  <td>Photos uploaded over the internet</td>
-                </tr>
-                <tr>
-                  <th scope="row">Storage</th>
-                  <td>Encrypted local Drift (SQLite) database</td>
-                  <td>Provider-managed cloud accounts</td>
-                </tr>
-                <tr>
-                  <th scope="row">Cost and license</th>
-                  <td>Free and MIT open source</td>
-                  <td>Often subscription-based and closed source</td>
-                </tr>
-                <tr>
-                  <th scope="row">Model footprint</th>
-                  <td>2.5 GB text decoder + 0.85 GB vision projector, ~3.2 GB RAM in use</td>
-                  <td>No local model; requires internet</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>
-              As a result, the app is a strong fit when privacy and offline access
-              matter most. On the other hand, cloud apps can run larger models on
-              server hardware, while it produces roughly 18 tokens per second on
-              iPhone and 12–16 tokens per second on Android according to project
-              benchmarks. The base model was published by Google in the
-              <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">MedGemma 1.5 model card (2025)</a>,
-              and the project was entered in the
-              <a href="https://www.kaggle.com/competitions/med-gemma-impact-challenge" target="_blank" rel="noopener">Kaggle MedGemma Impact Challenge</a>.
-            </p>
-            <p>
-              According to the project's technical specification (2026), the Q4_K_M
-              text decoder is 2.5 GB, the vision projector is 0.85 GB, sampling uses
-              2048 max tokens, and the engine unloads after 120 seconds idle.
-              Meanwhile, project benchmarks report about 18 tokens per second on
-              iPhone and 12–16 tokens per second on Android, according to the
-              inference performance notes (2026), with a memory footprint of about
-              3.2 GB during active inference. According to Google's MedGemma 1.5
-              model card (2025), the base model is a 4B-parameter multimodal model
-              from Google Health AI Developer Foundations. The
-              <a href="https://github.com/KashifKhn/actiderm" target="_blank" rel="noopener">GitHub repository</a>
-              is MIT licensed, an OSI-approved open-source license.
-            </p>
-            <ul class="stat-list">
-              <li><strong>2.5 GB</strong> Q4_K_M text decoder size, according to the <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">project's Hugging Face model card (2026)</a>.</li>
-              <li><strong>0.85 GB</strong> SigLIP vision projector size, according to the <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">project's Hugging Face model card (2026)</a>.</li>
-              <li><strong>3.2 GB</strong> of RAM used during active inference, according to the project's inference notes (2026).</li>
-              <li><strong>18 tokens per second</strong> on iPhone with Apple Neural Engine or Metal, according to benchmark notes (2026).</li>
-              <li><strong>12–16 tokens per second</strong> on ARM64 Android devices, according to benchmark notes (2026).</li>
-              <li><strong>2048 max tokens</strong> in the sampling window, according to the technical specification (2026).</li>
-              <li><strong>120 seconds</strong> of idle time before automatic model unload, according to the technical specification (2026).</li>
-              <li><strong>0%</strong> of photos uploaded to the cloud, because 100% of inference runs locally on-device, according to the project's privacy architecture (2026).</li>
-              <li><strong>4B parameters</strong> in the base MedGemma 1.5 model, according to <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">Google's MedGemma 1.5 model card (2025)</a>.</li>
-            </ul>
-          </div>
-
           <div class="faq reveal" id="faq">
             <div class="faq-head">
-              <h2>Frequently Asked Questions About ActiDerm</h2>
+              <h2>Frequently asked questions</h2>
               <p>
-                Short answers to the questions people ask most about on-device skin
-                tracking, device requirements, privacy, and open-source licensing.
+                Short answers about on-device skin tracking, device requirements,
+                privacy, and licensing.
               </p>
             </div>
-            <div class="faq-grid">
-              <article class="faq-item">
-                <h3>What is ActiDerm?</h3>
-                <p>
-                  ActiDerm is an open-source, cross-platform Flutter app for tracking
-                  skin spots over time that runs its AI entirely on your phone. It
-                  combines an interactive front-and-back body map, a chronological
-                  photo log, descriptive MedGemma notes, and exportable PDF reports.
-                  The app uses a fine-tuned MedGemma 1.5 4B GGUF model that I ported
-                  from Daniel Bourke's Sunny project and run locally through
-                  llama.cpp. Its Q4_K_M text decoder is 2.5 GB and its SigLIP vision
-                  projector is 0.85 GB, according to the Hugging Face model card
-                  (2026). Because every prompt and image stays on the device, the app
-                  works in airplane mode with zero cloud uploads. Records are stored
-                  in an encrypted Drift (SQLite) database protected by Face ID, Touch
-                  ID, or a device PIN. The project is MIT licensed on GitHub and was
-                  entered in the Kaggle MedGemma Impact Challenge (2025).
-                </p>
-              </article>
-              <article class="faq-item">
-                <h3>How does ActiDerm work offline?</h3>
-                <p>
-                  You take a photo of a spot and log its location on an interactive
-                  body map. Because llama.cpp runs the 2.5 GB text decoder and 0.85 GB
-                  vision projector on-device, analysis works in airplane mode with zero
-                  cloud calls. <strong>Model size:</strong> 2.5 GB text decoder plus
-                  0.85 GB SigLIP vision projector in Q4_K_M quantization.
-                </p>
-              </article>
-              <article class="faq-item">
-                <h3>Why is on-device AI better for skin privacy?</h3>
-                <p>
-                  Skin photos are sensitive health data, and cloud apps must upload them
-                  to a server for analysis. In contrast, ActiDerm keeps every image,
-                  note, and PDF report inside an encrypted local SQLite (Drift) database
-                  protected by Face ID, Touch ID, or your device PIN. Because nothing is
-                  uploaded, there is no cloud copy to leak or sell.
-                </p>
-              </article>
-              <article class="faq-item">
-                <h3>How accurate is ActiDerm for skin assessment?</h3>
-                <p>
-                  ActiDerm is not a medical diagnostic device. It generates descriptive
-                  reports such as pattern consistency and border notes and recommends a
-                  routine check when changes appear. You should show any changing,
-                  bleeding, or painful spot to a dermatologist.
-                </p>
-              </article>
-              <article class="faq-item">
-                <h3>What are the device requirements for ActiDerm?</h3>
-                <p>
-                  ActiDerm targets iOS and Android. During active inference the app uses
-                  about 3.2 GB of RAM, producing roughly 18 tokens per second on iPhone
-                  with Apple Neural Engine or Metal and 12 to 16 tokens per second on
-                  ARM64 Android devices. The model unloads automatically after 120
-                  seconds of idle time.
-                </p>
-              </article>
-              <article class="faq-item">
-                <h3>Is ActiDerm free and open source?</h3>
-                <p>
-                  Yes. ActiDerm is MIT licensed and the source code is public on
-                  <a href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">GitHub</a>.
-                  It is a Flutter port of Daniel Bourke's Sunny project, built on Google's
-                  MedGemma 1.5 4B model, and an entry in the Kaggle MedGemma Impact
-                  Challenge.
-                </p>
-              </article>
-              <details class="faq-item faq-details" open>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>What is ActiDerm?</summary>
+                <div class="faq-body">
+                  <p>
+                    ActiDerm is an open-source Flutter app for Android that tracks skin
+                    spots over time and runs its AI entirely on your phone. It combines
+                    an interactive front-and-back body map, a chronological photo log,
+                    descriptive MedGemma notes, and exportable PDF reports. The app uses
+                    a fine-tuned MedGemma 1.5 4B GGUF model run locally through
+                    llama.cpp — a Q4_K_M text decoder at 2.5 GB and a SigLIP vision
+                    projector at 0.85 GB. Records live in an encrypted local SQLite
+                    database, and the project was entered in the Kaggle MedGemma Impact
+                    Challenge.
+                  </p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>How does ActiDerm work offline?</summary>
+                <div class="faq-body">
+                  <p>
+                    You take a photo of a spot and log its location on an interactive
+                    body map. Because llama.cpp runs the 2.5 GB text decoder and 0.85 GB
+                    vision projector on-device, analysis works in airplane mode with
+                    zero cloud calls.
+                  </p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Why is on-device AI better for skin privacy?</summary>
+                <div class="faq-body">
+                  <p>
+                    Skin photos are sensitive health data, and cloud apps must upload
+                    them to a server for analysis. ActiDerm keeps every image, note,
+                    and PDF report inside an encrypted local SQLite (Drift) database
+                    protected by biometric unlock or your device PIN. Because nothing
+                    is uploaded, there is no cloud copy to leak or sell.
+                  </p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>How accurate is ActiDerm for skin assessment?</summary>
+                <div class="faq-body">
+                  <p>
+                    ActiDerm is not a medical diagnostic device. It generates
+                    descriptive reports such as pattern consistency and border notes
+                    and recommends a routine check when changes appear. You should show
+                    any changing, bleeding, or painful spot to a dermatologist.
+                  </p>
+                </div>
+              </details>
+              <details class="faq-item">
                 <summary>Can I run the ActiDerm model on my computer?</summary>
-                <p>
-                  Yes. You can download the GGUF files from Hugging Face and run them
-                  with llama.cpp or the Hugging Face CLI. The text model is 2.5 GB and
-                  the vision projector is 0.85 GB, using Q4_K_M quantization. Run the
-                  command below after installing the Hugging Face CLI:
-                </p>
-                <pre class="code-block"><code>huggingface-cli download zarqankhn/actiderm-medgemma-1.5-4b-gguf --local-dir ./models</code></pre>
+                <div class="faq-body">
+                  <p>
+                    Yes. You can download the GGUF files from Hugging Face and run them
+                    with llama.cpp or the Hugging Face CLI. The text model is 2.5 GB
+                    and the vision projector is 0.85 GB, using Q4_K_M quantization:
+                  </p>
+                  <pre class="code-block"><code>huggingface-cli download zarqankhn/actiderm-medgemma-1.5-4b-gguf --local-dir ./models</code></pre>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>What are the device requirements?</summary>
+                <div class="faq-body">
+                  <p>
+                    ActiDerm targets Android (arm64-v8a, minSdk 24). During active
+                    inference the app uses about 3.2 GB of RAM, producing roughly 12 to
+                    16 tokens per second on arm64 Android devices. The model unloads
+                    automatically after 120 seconds of idle time.
+                  </p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Is ActiDerm free and open source?</summary>
+                <div class="faq-body">
+                  <p>
+                    Yes. ActiDerm is MIT licensed and the source code is public on
+                    <a href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">GitHub</a>.
+                    It is a Flutter port of Daniel Bourke's Sunny project, built on
+                    Google's MedGemma 1.5 4B model.
+                  </p>
+                </div>
               </details>
             </div>
-          </div>
-
-          <div class="sources reveal" id="sources">
-            <h3>Sources and Further Reading</h3>
-            <ul class="sources-list">
-              <li>
-                <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">Google MedGemma 1.5 4B model card</a>
-                (Google Health AI Developer Foundations, 2025) — base multimodal model fine-tuned for ActiDerm.
-              </li>
-              <li>
-                <a href="https://www.kaggle.com/competitions/med-gemma-impact-challenge" target="_blank" rel="noopener">Kaggle MedGemma Impact Challenge</a>
-                (2025) — health AI challenge where ActiDerm was submitted.
-              </li>
-              <li>
-                <a href="https://github.com/mrdbourke/sunny" target="_blank" rel="noopener">Daniel Bourke's Sunny project</a>
-                — the original iOS on-device skin tracking app that ActiDerm ports to Flutter.
-              </li>
-              <li>
-                <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>
-                and <a href="https://pub.dev/packages/llama_cpp_dart" target="_blank" rel="noopener">llama_cpp_dart</a>
-                — the local inference engine used to run the GGUF weights on phones.
-              </li>
-              <li>
-                <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">ActiDerm MedGemma 1.5 4B GGUF model files</a>
-                — published by the ActiDerm project on Hugging Face.
-              </li>
-            </ul>
-            <p class="last-updated">
-              Last updated: <time datetime="2026-12-20">20 December 2026</time>.
-              Reviewed by <a href="/about">Kashif Khan</a>, creator of ActiDerm.
-            </p>
           </div>
         </div>
       </section>
@@ -1170,48 +637,38 @@
 
           <div class="footer-col">
             <h3>Product</h3>
-            <a href="#how-it-works">Features</a>
-            <a href="#on-device-ai">On-Device AI</a>
-            <a href="#body-map">Body Map</a>
-            <a href="#body-map">PDF Reports</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#body-map">Body map</a>
+            <a href="#privacy-first">Privacy</a>
+            <a href="#faq">FAQ</a>
             <a href="/about">About ActiDerm</a>
             <a href="/contact">Contact</a>
           </div>
           <div class="footer-col">
-            <h3>Security</h3>
-            <a href="#privacy-first">Privacy Architecture</a>
-            <a href="#privacy-first">Local Storage</a>
-            <a href="#privacy-first">Biometric Lock</a>
-            <a href="/privacy">Privacy Policy</a>
-            <a href="#faq">FAQ</a>
-          </div>
-          <div class="footer-col">
             <h3>Developers</h3>
-            <a href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">GitHub Repository</a>
-            <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">HuggingFace Model</a>
-            <a href="https://pub.dev/packages/llama_cpp_dart" target="_blank" rel="noopener">Flutter Package</a>
+            <a href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">Hugging Face model</a>
+            <a href="https://pub.dev/packages/llama_cpp_dart" target="_blank" rel="noopener">Flutter package</a>
             <a href="https://github.com/kashifkhn/actiderm/graphs/contributors" target="_blank" rel="noopener">Contributors</a>
-            <a href="#sources">Sources</a>
           </div>
           <div class="footer-col">
             <h3>Resources</h3>
             <a href="https://github.com/kashifkhn/actiderm#readme" target="_blank" rel="noopener">Documentation</a>
-            <a href="https://github.com/mrdbourke/sunny" target="_blank" rel="noopener">Sunny (Original)</a>
+            <a href="https://github.com/mrdbourke/sunny" target="_blank" rel="noopener">Sunny (original)</a>
             <a href="https://www.kaggle.com/competitions/med-gemma-impact-challenge" target="_blank" rel="noopener">MedGemma Kaggle</a>
-            <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">MedGemma Model Card</a>
-            <a href="#overview">Overview</a>
+            <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">MedGemma model card</a>
           </div>
           <div class="footer-col">
             <h3>Legal</h3>
-            <a href="/privacy">Privacy Policy</a>
-            <a href="/terms">Terms of Use</a>
-            <a href="#disclaimer">Medical Disclaimer</a>
-            <a href="/contact">Contact Us</a>
+            <a href="/privacy">Privacy policy</a>
+            <a href="/terms">Terms of use</a>
+            <a href="#disclaimer">Medical disclaimer</a>
+            <a href="/contact">Contact us</a>
           </div>
         </div>
 
         <div class="footer-bottom" id="disclaimer">
-          © <time datetime="2026">2026</time> ActiDerm. All rights reserved. Open-source port of Sunny. Not a medical diagnostic device. Built by <a href="/about">Kashif Khan</a>.
+          © <time datetime="2026">2026</time> ActiDerm. All rights reserved. Open-source port of Sunny. Not a medical diagnostic device. Built by <a href="https://kashifkhan.dev/" target="_blank" rel="noopener">Kashif Khan</a>.
         </div>
       </div>
     </footer>
