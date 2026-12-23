@@ -300,19 +300,32 @@
           <div class="hero-visual reveal" style="--d: 90ms">
             <div class="phone-scene" role="img" aria-label="ActiDerm app overview screen">
               <span class="phone-ground" aria-hidden="true"></span>
-              <div class="phone3d">
-                <div class="p3d-front">
-                  <img
-                    src="assets/app-overview.png"
-                    alt="ActiDerm app overview: body coverage progress, scan stats, and the interactive body map"
-                    width="540"
-                    height="1011"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <span class="p3d-glare" aria-hidden="true"></span>
+              <div class="phone-chassis">
+                <div class="phone-btn-left-top" aria-hidden="true"></div>
+                <div class="phone-btn-left-bot" aria-hidden="true"></div>
+                <div class="phone-btn-right" aria-hidden="true"></div>
+                <div class="phone-bezel">
+                  <div class="phone-screen">
+                    <div class="phone-island" aria-hidden="true"><span class="phone-camera-lens"></span></div>
+                    <div class="phone-glass-sheen" aria-hidden="true"></div>
+                    <img
+                      src="assets/app-overview.png"
+                      alt="ActiDerm app overview: body coverage progress, scan stats, and the interactive body map"
+                      width="540"
+                      height="1011"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
                 </div>
-                <div class="p3d-back" aria-hidden="true"></div>
+              </div>
+              <div class="phone-callout phone-callout-top" aria-hidden="true">
+                <svg class="icon"><use href="#i-shield" /></svg>
+                <span>Offline · on-device AI</span>
+              </div>
+              <div class="phone-callout phone-callout-bottom" aria-hidden="true">
+                <svg class="icon"><use href="#i-lock" /></svg>
+                <span>Encrypted · local storage</span>
               </div>
             </div>
             <p class="hero-caption">The ActiDerm app — coverage, scan stats, and the body map</p>
