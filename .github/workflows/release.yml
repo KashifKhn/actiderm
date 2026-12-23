@@ -103,7 +103,7 @@ jobs:
         id: artifact
         run: |
           APK="build/app/outputs/flutter-apk/app-release.apk"
-          OUT="actiderm-${{ steps.meta.outputs.tag }}-arm64-v8a.apk"
+          OUT="actiderm-${{ steps.meta.outputs.tag }}.apk"
           cp "$APK" "$OUT"
           sha256sum "$OUT" > "${OUT}.sha256"
           echo "apk=${OUT}" >> "$GITHUB_OUTPUT"
