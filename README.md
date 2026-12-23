@@ -161,6 +161,43 @@ flutter build apk --release
 flutter build ios --release
 ```
 
+### Release (CI/CD)
+
+Pushing a tag matching `v*` triggers `.github/workflows/release.yml`, which
+builds a signed arm64 release APK and publishes it as a GitHub Release asset
+with a SHA-256 checksum.
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Tags containing a hyphen (e.g. `v1.1.0-beta.1`) are published as pre-releases.
+You can also run the workflow manually (`workflow_dispatch`) to produce an APK
+artifact without creating a release.
+
+Configure these repository secrets for production signing (without them the
+workflow falls back to the debug signing key):
+
+| Secret | Description |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | Base64-encoded upload keystore (`.jks`) |
+| `ANDROID_KEY_ALIAS` | Key alias inside the keystore |
+| `ANDROID_KEY_PASSWORD` | Password for the key |
+| `ANDROID_STORE_PASSWORD` | Password for the keystore |
+
+Example to create a keystore and encode it:
+
+```bash
+keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 \
+  -validity 10000 -alias upload
+base64 -w 0 upload-keystore.jks
+```
+
+Locally, place `key.properties` in `android/` (with `storeFile` pointing to the
+keystore relative to `android/app/`) to sign release builds the same way.
+
+
 ---
 
 ## Architecture
