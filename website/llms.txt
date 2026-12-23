@@ -18,6 +18,7 @@ ActiDerm is an open-source Flutter skin-tracking app for Android. It uses a fine
 ## Pages
 
 - [Home](https://actiderm.kashifkhan.dev/)
+- [Download / Releases](https://actiderm.kashifkhan.dev/releases)
 - [About](https://actiderm.kashifkhan.dev/about)
 - [Contact](https://actiderm.kashifkhan.dev/contact)
 - [Privacy Policy](https://actiderm.kashifkhan.dev/privacy)

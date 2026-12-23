@@ -94,4 +94,206 @@
       });
     });
   }
+
+  const releaseList = document.getElementById("releaseList");
+  if (releaseList) {
+    const REPO = "KashifKhn/actiderm";
+    const latestCard = document.getElementById("latest");
+    const latestVersion = document.getElementById("latestVersion");
+    const latestMeta = document.getElementById("latestMeta");
+    const latestDownload = document.getElementById("latestDownload");
+    const latestNotes = document.getElementById("latestNotes");
+    const latestChecksum = document.getElementById("latestChecksum");
+
+    const el = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+
+    const fmtSize = (bytes) => {
+      if (!Number.isFinite(bytes) || bytes <= 0) return "";
+      if (bytes >= 1024 * 1024 * 1024) return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    };
+
+    const fmtDate = (iso) => {
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC",
+      });
+    };
+
+    const externalLink = (cls, text, href) => {
+      const a = el("a", cls, text);
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      return a;
+    };
+
+    const showFallback = () => {
+      const fallback = el("p", "release-state", "Live release data could not be loaded. ");
+      fallback.appendChild(
+        externalLink(null, "Browse all releases on GitHub", `https://github.com/${REPO}/releases`)
+      );
+      fallback.append(".");
+      releaseList.replaceChildren(fallback);
+      latestMeta.textContent = "Showing a link to GitHub Releases (live data unavailable).";
+      latestDownload.href = `https://github.com/${REPO}/releases/latest`;
+      latestDownload.target = "_blank";
+      latestDownload.rel = "noopener";
+      latestNotes.hidden = false;
+      latestNotes.href = `https://github.com/${REPO}/releases/latest`;
+      latestChecksum.hidden = true;
+    };
+
+    const loadReleases = async () => {
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${REPO}/releases?per_page=100`,
+          {
+            headers: { Accept: "application/vnd.github+json" },
+            cache: "no-store",
+          }
+        );
+        if (!res.ok) throw new Error(`GitHub API returned ${res.status}`);
+        const data = await res.json();
+        const releases = (Array.isArray(data) ? data : [])
+          .filter((r) => r && !r.draft && r.tag_name)
+          .map((r) => {
+            const assets = Array.isArray(r.assets) ? r.assets : [];
+            return {
+              tag: r.tag_name,
+              name: r.name || r.tag_name,
+              date: r.published_at || r.created_at || "",
+              url: r.html_url || `https://github.com/${REPO}/releases`,
+              prerelease: Boolean(r.prerelease),
+              apk: assets.find((a) => /\.apk$/i.test(a.name || "")),
+              sha: assets.find((a) => /\.sha256$/i.test(a.name || "")),
+            };
+          })
+          .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        if (releases.length === 0) {
+          latestMeta.textContent = "No published releases yet.";
+          releaseList.replaceChildren(
+            el("p", "release-state", "No releases have been published yet. Check back soon.")
+          );
+          return;
+        }
+
+        const latest = releases.find((r) => !r.prerelease) || releases[0];
+        latestVersion.textContent = latest.name;
+        const latestSize = latest.apk ? fmtSize(latest.apk.size) : "";
+        latestMeta.textContent = [
+          latest.tag,
+          fmtDate(latest.date),
+          latestSize ? `${latestSize} APK` : "",
+          "arm64-v8a",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+
+        const label = latestDownload.querySelector("[data-download-label]");
+        if (latest.apk) {
+          latestDownload.href = latest.apk.browser_download_url;
+          latestDownload.setAttribute("download", latest.apk.name);
+          latestDownload.removeAttribute("target");
+          latestDownload.removeAttribute("rel");
+          if (label) {
+            label.textContent = latestSize
+              ? `Download latest APK (${latestSize})`
+              : "Download latest APK";
+          }
+        } else {
+          latestDownload.href = latest.url;
+          latestDownload.target = "_blank";
+          latestDownload.rel = "noopener";
+          if (label) label.textContent = "View latest release";
+        }
+
+        latestNotes.hidden = false;
+        latestNotes.href = latest.url;
+
+        const digest = latest.apk && latest.apk.digest
+          ? String(latest.apk.digest).replace(/^sha256:/i, "")
+          : "";
+        latestChecksum.replaceChildren();
+        if (digest || latest.sha) {
+          latestChecksum.hidden = false;
+          if (digest) {
+            latestChecksum.append(document.createTextNode("SHA-256: "), el("code", null, digest));
+          }
+          if (latest.sha) {
+            if (digest) latestChecksum.append(document.createTextNode(" · "));
+            latestChecksum.appendChild(
+              externalLink(null, latest.sha.name, latest.sha.browser_download_url)
+            );
+          }
+        } else {
+          latestChecksum.hidden = true;
+        }
+
+        const history = releases.filter((r) => r !== latest);
+        if (history.length === 0) {
+          releaseList.replaceChildren(
+            el(
+              "p",
+              "release-state",
+              "This is the first published release. Older APKs will appear here after future releases."
+            )
+          );
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        history.forEach((r) => {
+          const row = el("article", "release-row");
+          const info = el("div", "release-row-info");
+          const title = el("h3", "release-row-title");
+          title.appendChild(el("span", null, r.name));
+          title.appendChild(el("span", "release-badge", r.tag));
+          if (r.prerelease) title.appendChild(el("span", "release-badge pre", "Pre-release"));
+
+          const metaParts = [
+            r.apk ? r.apk.name : "",
+            fmtDate(r.date),
+            r.apk ? fmtSize(r.apk.size) : "",
+          ].filter(Boolean);
+          info.append(title, el("p", "release-row-meta", metaParts.join(" · ")));
+
+          const actions = el("div", "release-row-actions");
+          if (r.apk) {
+            const download = el("a", "btn btn-ghost btn-sm", "Download APK");
+            download.href = r.apk.browser_download_url;
+            download.setAttribute("download", r.apk.name);
+            actions.appendChild(download);
+          }
+          if (r.sha) {
+            actions.appendChild(
+              externalLink("release-mini", "SHA-256", r.sha.browser_download_url)
+            );
+          }
+          actions.appendChild(externalLink("release-mini", "Notes", r.url));
+
+          row.append(info, actions);
+          fragment.appendChild(row);
+        });
+        releaseList.replaceChildren(fragment);
+      } catch (error) {
+        showFallback();
+      } finally {
+        latestCard.setAttribute("aria-busy", "false");
+        releaseList.setAttribute("aria-busy", "false");
+      }
+    };
+
+    loadReleases();
+  }
 })();

@@ -1544,6 +1544,290 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   Releases page
+   -------------------------------------------------------------------------- */
+
+.releases-wrap {
+  max-width: 900px;
+}
+
+.release-latest {
+  position: relative;
+  overflow: hidden;
+  margin: 28px 0 16px;
+  padding: 34px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--teal-900), var(--teal-700));
+  color: #e8f4f6;
+  box-shadow: var(--shadow-md);
+}
+
+.release-latest::after {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -90px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.release-flag {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.release-flag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7b7;
+}
+
+.release-latest .release-title {
+  position: relative;
+  z-index: 1;
+  margin: 14px 0 8px;
+  color: #fff;
+  font-size: clamp(26px, 3.4vw, 36px);
+  font-weight: 600;
+}
+
+.release-latest .release-sub {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: rgba(232, 244, 246, 0.82);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.release-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 24px;
+}
+
+.subpage .release-latest .btn-primary {
+  height: 48px;
+  padding: 0 22px;
+  background: #fff;
+  color: var(--teal-800);
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.subpage .release-latest .btn-primary:hover {
+  background: var(--teal-50);
+  color: var(--teal-900);
+  transform: translateY(-1px);
+}
+
+.release-notes-link {
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subpage .release-notes-link {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.release-latest .release-checksum {
+  position: relative;
+  z-index: 1;
+  margin: 16px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(232, 244, 246, 0.72);
+  word-break: break-all;
+}
+
+.release-checksum code {
+  font-family: inherit;
+  color: #d7eef3;
+}
+
+.subpage .release-checksum a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.subpage .release-note {
+  margin: 0 0 34px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.release-history {
+  margin-top: 8px;
+}
+
+.release-history-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.subpage .release-history-head h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.2vw, 26px);
+}
+
+.subpage .release-history-head a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal-700);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.subpage .release-history-head a:hover {
+  text-decoration: underline;
+}
+
+.release-list {
+  display: grid;
+  gap: 12px;
+}
+
+.release-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.release-row:hover {
+  transform: translateY(-1px);
+  border-color: var(--teal-100);
+  box-shadow: var(--shadow-md);
+}
+
+.release-row-info {
+  min-width: 0;
+}
+
+.release-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.release-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--teal-100);
+  border-radius: 999px;
+  background: var(--teal-50);
+  color: var(--teal-700);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.release-badge.pre {
+  border-color: #f5d68f;
+  background: var(--amber-soft);
+  color: #8a5300;
+}
+
+.subpage .release-row-meta {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.release-row-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.subpage .release-row-actions .btn {
+  height: 36px;
+  padding: 0 13px;
+  font-size: 13px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.subpage .release-row-actions .btn:hover {
+  color: var(--teal-800);
+}
+
+.subpage .release-mini {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal-700);
+  text-decoration: none;
+}
+
+.subpage .release-mini:hover {
+  text-decoration: underline;
+}
+
+.subpage .release-state {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.subpage .release-state a {
+  color: var(--teal-700);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
    Motion
    -------------------------------------------------------------------------- */
 
@@ -1838,5 +2122,21 @@ button {
     white-space: pre-wrap;
     word-break: break-word;
     overflow-x: visible;
+  }
+  .release-latest {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+  .release-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+  .release-row-actions {
+    width: 100%;
+  }
+  .release-history-head {
+    flex-wrap: wrap;
   }
 }
