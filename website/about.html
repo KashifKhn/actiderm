@@ -58,6 +58,13 @@
     </script>
   </head>
   <body>
+    <!-- Icon sprite -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.5 3h3l-6.6 7.6L21.7 21h-6l-4.7-6.1L5.6 21h-3l7-8L2.5 3h6.1l4.2 5.6L17.5 3Zm-1.1 16h1.7L7.1 4.9H5.3L16.4 19Z" /></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9Z" /></symbol>
+    </svg>
+
     <header class="nav">
       <div class="wrap nav-inner">
         <a class="brand" href="/" aria-label="ActiDerm home">
@@ -69,11 +76,12 @@
           <a href="/#body-map">Body Map</a>
           <a href="/#privacy-first">Privacy First</a>
           <a href="/#faq">FAQ</a>
-          <a href="/releases">Releases</a>
+          <a href="/releases" aria-current="page">Releases</a>
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
         </nav>
         <div class="nav-cta">
+          <a class="btn btn-ghost btn-sm" href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">Download GGUF Model</a>
           <a class="btn btn-primary btn-sm" href="/releases#latest">Download App</a>
           <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">
             <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -155,7 +163,58 @@
 
     <footer class="footer">
       <div class="wrap">
-        <div class="footer-bottom">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/" aria-label="ActiDerm home">
+              <img class="brand-mark" src="assets/logo.svg" alt="" width="34" height="34" />
+              <span class="brand-name">ActiDerm</span>
+            </a>
+            <p class="footer-tag">On-device AI skin health tracker.</p>
+            <div class="footer-badges">
+              <span class="footer-badge">Open-source</span>
+              <span class="footer-badge">MIT Licensed</span>
+            </div>
+            <div class="footer-social">
+              <a href="https://github.com/KashifKhn" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github" /></svg></a>
+              <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><svg aria-hidden="true"><use href="#i-x" /></svg></a>
+              <a href="https://www.linkedin.com/in/kashif-khan-422707259" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin" /></svg></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>Product</h3>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#body-map">Body map</a>
+            <a href="/#privacy-first">Privacy</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/releases">Releases &amp; APK</a>
+            <a href="/about">About ActiDerm</a>
+            <a href="/contact">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h3>Developers</h3>
+            <a href="https://github.com/kashifkhn/actiderm" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://huggingface.co/zarqankhn/actiderm-medgemma-1.5-4b-gguf" target="_blank" rel="noopener">Hugging Face model</a>
+            <a href="https://pub.dev/packages/llama_cpp_dart" target="_blank" rel="noopener">Flutter package</a>
+            <a href="https://github.com/kashifkhn/actiderm/graphs/contributors" target="_blank" rel="noopener">Contributors</a>
+          </div>
+          <div class="footer-col">
+            <h3>Resources</h3>
+            <a href="https://github.com/kashifkhn/actiderm#readme" target="_blank" rel="noopener">Documentation</a>
+            <a href="https://github.com/mrdbourke/sunny" target="_blank" rel="noopener">Sunny (original)</a>
+            <a href="https://www.kaggle.com/competitions/med-gemma-impact-challenge" target="_blank" rel="noopener">MedGemma Kaggle</a>
+            <a href="https://huggingface.co/google/medgemma-1.5-4b-it" target="_blank" rel="noopener">MedGemma model card</a>
+          </div>
+          <div class="footer-col">
+            <h3>Legal</h3>
+            <a href="/privacy">Privacy policy</a>
+            <a href="/terms">Terms of use</a>
+            <a href="/#disclaimer">Medical disclaimer</a>
+            <a href="/contact">Contact us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom" id="disclaimer">
           © <time datetime="2026">2026</time> ActiDerm. All rights reserved. Open-source port of Sunny. Not a medical diagnostic device. Built by <a href="https://kashifkhan.dev/" target="_blank" rel="noopener">Kashif Khan</a>.
         </div>
       </div>
