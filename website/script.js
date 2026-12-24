@@ -228,13 +228,17 @@
         if (digest || latest.sha) {
           latestChecksum.hidden = false;
           if (digest) {
-            latestChecksum.append(document.createTextNode("SHA-256: "), el("code", null, digest));
+            const digestLine = el("span", "release-checksum-line");
+            digestLine.append(document.createTextNode("SHA-256: "), el("code", null, digest));
+            latestChecksum.appendChild(digestLine);
           }
           if (latest.sha) {
-            if (digest) latestChecksum.append(document.createTextNode(" · "));
-            latestChecksum.appendChild(
+            const fileLine = el("span", "release-checksum-line");
+            fileLine.append(document.createTextNode("Checksum file: "));
+            fileLine.appendChild(
               externalLink(null, latest.sha.name, latest.sha.browser_download_url)
             );
+            latestChecksum.appendChild(fileLine);
           }
         } else {
           latestChecksum.hidden = true;

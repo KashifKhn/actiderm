@@ -1657,17 +1657,24 @@ button {
 .release-latest .release-checksum {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: 4px;
   margin: 16px 0 0;
   font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1.6;
   color: rgba(232, 244, 246, 0.72);
-  word-break: break-all;
+}
+
+.release-checksum-line {
+  display: block;
+  min-width: 0;
 }
 
 .release-checksum code {
   font-family: inherit;
   color: #d7eef3;
+  word-break: break-all;
 }
 
 .subpage .release-checksum a {
